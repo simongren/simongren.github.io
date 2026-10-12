@@ -1,0 +1,307 @@
+%% Simon Gren -- Curriculum Vitae
+%% ModernCV banking style
+
+\documentclass[11pt,a4paper,sans]{moderncv}
+
+% -------------------------------------------------------------------------
+% Packages
+% -------------------------------------------------------------------------
+
+\usepackage[american]{babel}
+
+\usepackage[
+    style=apa,
+    sortcites=true,
+    sorting=none,
+    backend=biber,
+    uniquename=false
+]{biblatex}
+
+\DeclareLanguageMapping{american}{american-apa}
+\addbibresource{simon.bib}
+
+\usepackage{xspace}
+\usepackage{classicthesis}
+\usepackage{hanging}
+\usepackage{setspace}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{etoolbox}
+
+% Spacing between hanging-paragraph entries
+\AtBeginEnvironment{hangparas}{}
+\AfterEndEnvironment{hangparas}{\addvspace{0.67\baselineskip}}
+
+% -------------------------------------------------------------------------
+% ModernCV style
+% -------------------------------------------------------------------------
+
+\moderncvstyle{banking}
+\moderncvcolor{black}
+\nopagenumbers{}
+
+% -------------------------------------------------------------------------
+% Page geometry
+% -------------------------------------------------------------------------
+
+\usepackage[scale=0.7508]{geometry}
+
+% -------------------------------------------------------------------------
+% Personal information
+% -------------------------------------------------------------------------
+
+\name{Simon}{Gren}
+\title{CV}
+
+\address{Department of Political Science}{Aarhus University, Denmark}
+
+\email{simon.gren@ps.au.dk}
+\homepage{simongren.github.io}
+
+% -------------------------------------------------------------------------
+% Bibliography formatting
+% Bold Simon Gren's name in publication lists
+% -------------------------------------------------------------------------
+
+\renewcommand*{\mkbibnamegiven}[1]{%
+  \ifitemannotation{highlight}
+    {\textbf{#1}}
+    {#1}}
+
+\renewcommand*{\mkbibnamefamily}[1]{%
+  \ifitemannotation{highlight}
+    {\textbf{#1}}
+    {#1}}
+
+% -------------------------------------------------------------------------
+% Document
+% -------------------------------------------------------------------------
+
+\begin{document}
+
+\makecvtitle{}
+
+% =========================================================================
+% EDUCATION
+% =========================================================================
+
+\section{Education}
+
+\cventry
+    {2020--2026}
+    {Political Science}
+    {Ph.D.}
+    {University of Gothenburg}
+    {}
+    {%
+    \textit{Dissertation:} Schooling under Market Incentives: Educational and
+    Political Consequences of the Swedish Voucher System.\\
+    \textit{Defended:} September 11, 2026.\\
+    \textit{External reviewer:} Jane Gingrich, Professor of Social Policy,
+    University of Oxford.\\
+    \textit{Examining committee:} Karl-Oskar Lindgren, Uppsala University;
+    Jenny de Fine Licht, University of Gothenburg; Marina Nistotskaya,
+    University of Gothenburg.
+    }
+
+\cventry
+    {2016--2018}
+    {Economics}
+    {Master's Degree}
+    {University of Gothenburg}
+    {}
+    {}
+
+\cventry
+    {2014--2016}
+    {Economics}
+    {Bachelor's Degree}
+    {University of Gothenburg}
+    {}
+    {}
+
+% =========================================================================
+% PROFESSIONAL EXPERIENCE
+% =========================================================================
+
+\section{Professional Experience}
+
+\cventry
+    {2026--2029}
+    {Department of Political Science}
+    {Postdoctoral Researcher}
+    {Aarhus University}
+    {}
+    {Jan Vogler's ERC-funded project \textit{EQUILIBRIUM}, on state--citizen relations.}
+
+\cventry
+    {2018--2020}
+    {Department of Political Science}
+    {Associate Researcher}
+    {University of Gothenburg}
+    {}
+    {}
+
+\cventry
+    {2017--2018}
+    {Department of Economics}
+    {Teaching Assistant}
+    {University of Gothenburg}
+    {part-time}
+    {}
+
+% =========================================================================
+% PUBLICATIONS
+% =========================================================================
+
+\section{Publications}
+
+% Sorting of the reference list is off.
+% Place references in the order in which they should appear.
+
+\nocite{gren_leuchner_2024}
+\nocite{isaksson_gren_2023}
+\nocite{persson_andersson_zetterberg_ekman_lundin_2020}
+
+\printbibliography[
+    heading=none,
+    notkeyword={current}
+]
+
+% =========================================================================
+% WORK IN PROGRESS
+% =========================================================================
+
+\section{Work in Progress}
+
+\nocite{gren_ghostwritten_2026}
+\nocite{gren_2023}
+\nocite{gren_GOLD2024}
+\nocite{cornell_broms_kokkonen_gren2025}
+
+\printbibliography[
+    heading=none,
+    keyword={current}
+]
+
+% =========================================================================
+% GRANTS
+% =========================================================================
+
+\section{Grants}
+
+\begin{hangparas}{1.25cm}{1}
+
+\textit{Travel Grant}, \textbf{Stiftelsen Karl Staaffs fond},
+2026 --- SEK 20\,000
+
+\textit{Travel Grant}, \textbf{Adlerbertska Stiftelsen},
+2025 --- SEK 20\,000
+
+\textit{Travel Grant}, \textbf{Kungl. och Hvitfeldtska Stiftelsen},
+2025 --- SEK 28\,500
+
+\textit{Travel Grant}, \textbf{Herbert \& Karin Jacobssons Stiftelse},
+2025 --- SEK 15\,000
+
+\textit{Travel Grant}, \textbf{Kungl. Vitterhetsakademien},
+2024 --- SEK 15\,000
+
+\textit{Travel Grant}, \textbf{Lars Hiertas Minne},
+2023 --- SEK 30\,000
+
+\textit{Travel Grant}, \textbf{Adlerbertska Stiftelsen},
+2023 --- SEK 20\,000
+
+\textit{Grant}, \textbf{Donationsnämndens stipendier},
+2023 --- SEK 15\,000
+
+\textit{Travel Grant}, \textbf{Gull och Stellan Ljungbergs Stiftelse},
+2015 --- SEK 11\,000
+
+\end{hangparas}
+
+% =========================================================================
+% CONFERENCES AND INVITED TALKS
+% =========================================================================
+
+\section{Conferences and Invited Talks}
+
+\begin{hangparas}{1.25cm}{1}
+
+Presenter at
+\textit{European Political Science Society's (EPSS) Inaugural Meeting,
+June 18--20, 2026}
+in Belfast, Northern Ireland
+
+Presenter at
+\textit{American Political Science Association's (APSA) Annual Meeting
+\& Exhibition, September 11--14, 2025}
+in Vancouver, Canada
+
+Presenter at
+\textit{European Political Science Association's (EPSA) Annual Conference,
+June 26--28, 2025}
+in Madrid, Spain
+
+Invited talk at
+\textit{The Institute for Evaluation of Labour Market and Education Policy
+(IFAU), May 28, 2025}
+in Uppsala, Sweden
+
+Presenter at
+\textit{The Nordic Political Science Association (NOPSA) Congress,
+June 25--28, 2024}
+in Bergen, Norway
+
+Presenter at
+\textit{American Political Science Association's (APSA) Annual Meeting
+\& Exhibition, September 15--18, 2022}
+in Montreal, Canada
+
+Presenter at
+\textit{EffEE PhD Workshop on Causal Analyses of School Reforms,
+September 30--October 1, 2021}
+in Berlin, Germany
+
+\end{hangparas}
+
+% =========================================================================
+% ACADEMIC SERVICE
+% =========================================================================
+
+\section{Academic Service}
+
+\cventry
+    {2023--2024}
+    {Department of Political Science}
+    {Chair of PhD Council}
+    {University of Gothenburg}
+    {}
+    {}
+
+% =========================================================================
+% REFERENCES
+% =========================================================================
+
+\section{References}
+
+\cventry
+    {University of Gothenburg}
+    {Main Supervisor}
+    {Carl Dahlström}
+    {Professor of Political Science}
+    {\href{mailto:carl.dahlstrom@pol.gu.se}
+    {carl.dahlstrom@pol.gu.se}}
+    {}
+
+\cventry
+    {University of Gothenburg}
+    {Second Supervisor}
+    {Andrej Kokkonen}
+    {Professor of Political Science}
+    {\href{mailto:andrej.kokkonen@pol.gu.se}
+    {andrej.kokkonen@pol.gu.se}}
+    {}
+
+\end{document}

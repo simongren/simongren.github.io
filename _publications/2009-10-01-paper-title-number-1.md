@@ -3,9 +3,9 @@ title: "Does Deliberative Education Increase Civic Competence? Results from a Fi
 collection: publications
 permalink: /publication/2019-10-15-deliberative-education
 excerpt: '**Abstract**: How should education be structured to most effectively increase civic outcomes such as political knowledge and democratic values? We present results from a field experiment...'
-authors: "Persson, Mikael; Andersson, Klas; Zetterberg, Pär; Ekaman, Joakim; Gren, Simon"
+authors: "Persson, Mikael; Andersson, Klas; Zetterberg, Pär; Ekman, Joakim; Lundin, Simon"
 date: 2020-01-01
-coauthor: Mikael Persson, Klas Andersson, Pär Zetterberg & Pär Ekman
+coauthor: Mikael Persson, Klas Andersson, Pär Zetterberg & Joakim Ekman
 venue: 'Journal of Experimental Political Science'
 code: 'https://doi.org/10.7910/DVN/UMRAM7'
 paperurl: 'https://doi.org/10.1017/XPS.2019.29'
@@ -18,5 +18,5 @@ abstract: "How should education be structured to most effectively increase civic
 
 [Link to paper](https://doi.org/10.1017/XPS.2019.29)
 
-Recommended citation: Persson, M., Andersson, K., Zetterberg, P., Ekman, J., & Lundin, S. (2020). Does Deliberative Education Increase Civic Competence? Results from a Field Experiment. <i>Journal of Experimental Political Science, 7</i>(3), 199-208. doi:10.1017/XPS.2019
+Recommended citation: Persson, M., Andersson, K., Zetterberg, P., Ekman, J., & Lundin, S. (2020). Does Deliberative Education Increase Civic Competence? Results from a Field Experiment. <i>Journal of Experimental Political Science, 7</i>(3), 199–208. doi:10.1017/XPS.2019.29
 

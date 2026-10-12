@@ -2,7 +2,7 @@
 title: "Political Expectations and Electoral Responses to Wind Farm Development in Sweden"
 collection: publications
 permalink: /publication/2024-01-16-wind-turbine
-excerpt: '**Abstract**: ind energy expansion has influenced electoral behavior by decreasing support for incumbents, primarily explained by not-in-my-backyard (NIMBY) arguments. However, how does the establishment of wind farms shape electoral behavior...'
+excerpt: '**Abstract**: Wind energy expansion has influenced electoral behavior by decreasing support for incumbents, primarily explained by not-in-my-backyard (NIMBY) arguments. However, how does the establishment of wind farms shape electoral behavior...'
 authors: "Isaksson, Zeth; Gren, Simon"
 date: 2024-01-16
 coauthor: Zeth Isaksson

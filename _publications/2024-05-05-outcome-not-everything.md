@@ -4,7 +4,7 @@ collection: publications
 permalink: /publication/2024-05-05-outcome-not-everything
 excerpt: '**Abstract**: Incumbents often make unpopular policy decisions. But can they remedy their negative electoral consequences? We extend the wide literature concerning retrospective voting to the case of unpopular policies and examine whether voters reward a responsive withdrawal of an unpopular policy proposal or punish the disclosed policy intention despite the withdrawal...'
 authors: "Gren, Simon; Leuschner, Elena"
-date: 2024-01-16
+date: 2024-05-05
 coauthor: Elena Leuschner
 venue: 'Political Behavior'
 code: 'https://doi.org/10.7910/DVN/08QUDG'
@@ -18,4 +18,4 @@ abstract: "Incumbents often make unpopular policy decisions. But can they remedy
 
 [Link to paper](https://doi.org/10.1007/s11109-024-09936-8)
 
-Recommended citation: Gren, S., Leuschner, E. Outcome Isn’t Everything: Electoral Consequences of Implementing or Withdrawing Unpopular Policies. <i>Polit Behav</i> (2024). https://doi.org/10.1007/s11109-024-09936-8
+Recommended citation: Gren, S., & Leuschner, E. (2024). Outcome Isn’t Everything: Electoral Consequences of Implementing or Withdrawing Unpopular Policies. <i>Political Behavior, 46</i>, 2677–2697. https://doi.org/10.1007/s11109-024-09936-8

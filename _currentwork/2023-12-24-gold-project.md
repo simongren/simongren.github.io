@@ -1,6 +1,6 @@
 ---
 title: "Is Private Provision Better? Assessing Educational Outcomes at the Individual
-and Market level"
+and Market Level"
 collection: currentwork
 permalink: /currentwork/2023-09-24-gold-project
 authors: "Gren, Simon"

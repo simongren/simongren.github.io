@@ -9,8 +9,8 @@ redirect_from:
 ---
 
 
-I am currently a Ph.D. student in Political Science at the University of Gothenburg, Sweden.
+I am a postdoctoral researcher in Political Science at Aarhus University. I work on Jan Vogler's ERC-funded project [EQUILIBRIUM](https://bss.au.dk/en/aarhus-bss-nyheder/show/artikel/erc-starting-grant-how-to-break-vicious-cycles-in-state-citizen-interactions), which examines how to break cycles of distrust and poor public service quality in state–citizen relations.
 
-My dissertation focuses on examining the impact of various forms of welfare service provision on citizens, with a particular emphasis on the marketization of the educational sector in Sweden. I study both the effects on service quality and cost, as well as the consequences for the interaction between citizens and the government.
+I defended my PhD at the University of Gothenburg in September 2026. My dissertation examined how Sweden’s school voucher system affects educational outcomes and democratic accountability.
 
-You can find my [research here](https://simongren.github.io/research) and view my [CV here](/cv/). Feel free to reach out to me by email at [simon.gren@gu.se](mailto:simon.gren@gu.se).
+[Research](/research/) · [CV](/cv/) · [simon.gren@ps.au.dk](mailto:simon.gren@ps.au.dk)
