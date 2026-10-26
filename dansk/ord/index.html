@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#c8102e">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="icon" href="../icon-192.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<style>html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}
+.backlink{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:.9rem;font-weight:700;color:var(--muted,#5d6f7c);text-decoration:none;padding:4px 0}
+.backlink:hover{color:var(--ink,#14232f)}.who-badge{font-size:.8rem;color:var(--muted,#5d6f7c);margin-left:auto}
+.topnav{display:flex;align-items:center;gap:10px;margin-bottom:-4px}</style>
+<title>Sundet – svenska till danska</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* Layout: one centred column, a single tall card in the middle, controls in the thumb zone below */
+:root{
+  --bg:#eef2f5; --surface:#ffffff; --ink:#14232f; --muted:#5d6f7c; --line:#d3dde4;
+  --sv:#0b5fa5; --da:#c8102e; --ok:#1d7a4f; --no:#b4441f; --warn-bg:#fff1e6; --warn-ink:#8a3a10;
+  --shadow:0 18px 40px -18px rgba(20,35,47,.35);
+  --display:"Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --body:"Atkinson Hyperlegible", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f171e; --surface:#18242e; --ink:#e7eef3; --muted:#93a6b4; --line:#2a3a47;
+  --sv:#5fa8e8; --da:#ff6070; --ok:#4fc58a; --no:#ff8a5c; --warn-bg:#3a2516; --warn-ink:#ffbf8f;
+  --shadow:0 18px 40px -18px rgba(0,0,0,.7); color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0f171e; --surface:#18242e; --ink:#e7eef3; --muted:#93a6b4; --line:#2a3a47;
+  --sv:#5fa8e8; --da:#ff6070; --ok:#4fc58a; --no:#ff8a5c; --warn-bg:#3a2516; --warn-ink:#ffbf8f;
+  --shadow:0 18px 40px -18px rgba(0,0,0,.7); color-scheme:dark }
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+.app{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;gap:14px;padding-block:18px 22px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-family:var(--display);font-weight:800;font-size:1.6rem;margin:0;letter-spacing:-.02em}
+h1 .s{color:var(--sv)} h1 .d{color:var(--da)}
+.count{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.9rem}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.bar .k{background:var(--ok)} .bar .m{background:var(--no)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  padding:7px 12px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--sv);outline-offset:2px}
+select.chip{appearance:none;padding-right:28px;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 15px) 50%,calc(100% - 10px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+
+.stage{flex:1;display:flex;align-items:center;justify-content:center;min-height:330px;perspective:1400px;touch-action:pan-y}
+.card{position:relative;width:100%;max-width:520px;height:330px;cursor:pointer;transform-style:preserve-3d;
+  transition:transform .5s cubic-bezier(.3,.7,.2,1)}
+.card.flipped{transform:rotateY(180deg)}
+.card.drag{transition:none}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;
+  background:var(--surface);box-shadow:var(--shadow);border:1px solid var(--line);
+  display:flex;flex-direction:column;padding:22px;overflow:hidden}
+.back{transform:rotateY(180deg)}
+.face::before{content:"";position:absolute;left:0;right:0;top:0;height:8px}
+.face.lang-sv::before{background:linear-gradient(90deg,var(--sv) 0 70%,#f2c300 70% 78%,var(--sv) 78%)}
+.face.lang-da::before{background:linear-gradient(90deg,var(--da) 0 34%,#fff 34% 40%,var(--da) 40%)}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.78rem;color:var(--muted);
+  text-transform:uppercase;letter-spacing:.08em;margin-top:6px}
+.lang{font-weight:700}
+.lang-sv .lang{color:var(--sv)} .lang-da .lang{color:var(--da)}
+.word{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;
+  font-family:var(--display);font-weight:700;font-size:clamp(2rem,9vw,3rem);line-height:1.1;letter-spacing:-.02em;
+  text-wrap:balance;overflow-wrap:anywhere;padding:8px 0}
+.hint{text-align:center;color:var(--muted);font-size:.85rem}
+.from{text-align:center;color:var(--muted);font-size:1rem}
+.note{margin-top:10px;background:var(--bg);border-radius:12px;padding:10px 12px;font-size:.92rem;line-height:1.4}
+.ff{display:inline-flex;align-items:center;gap:6px;background:var(--warn-bg);color:var(--warn-ink);
+  font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px}
+.stamp{position:absolute;top:26px;font-family:var(--display);font-weight:800;font-size:1.3rem;padding:4px 12px;
+  border:3px solid;border-radius:10px;opacity:0;pointer-events:none;z-index:2}
+.stamp.yes{right:22px;color:var(--ok);transform:rotate(8deg)}
+.stamp.nope{left:22px;color:var(--no);transform:rotate(-8deg)}
+
+.actions{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch}
+.btn{font:inherit;font-weight:700;font-size:1rem;border:0;border-radius:16px;padding:16px 12px;cursor:pointer;
+  color:#fff;min-height:56px}
+.btn.no{background:var(--no)} .btn.yes{background:var(--ok)}
+.btn.flip{background:var(--surface);color:var(--ink);border:1px solid var(--line);padding-inline:18px}
+.btn:active{transform:scale(.97)}
+.keys{text-align:center;font-size:.8rem;color:var(--muted)}
+kbd{font-family:inherit;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:var(--surface)}
+@media (hover:none){.keys{display:none}}
+
+.done{text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center;padding:24px;
+  background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);width:100%}
+.done h2{font-family:var(--display);margin:0;font-size:1.6rem}
+.done p{margin:0;color:var(--muted);max-width:36ch}
+.done .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}
+.link{font:inherit;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:0}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+
+</head>
+<body>
+<div class="app">
+  <nav class="topnav"><a class="backlink" href="../">← Alla övningar</a><span class="who-badge" id="whoBadge"></span></nav>
+  <header>
+    <h1><span class="s">Sv</span>→<span class="d">Da</span> · Sundet</h1>
+    <span class="count" id="count"></span>
+  </header>
+  <div class="bar" aria-hidden="true"><i class="k" id="barK"></i><i class="m" id="barM"></i></div>
+
+  <div class="chips" role="group" aria-label="Inställningar">
+    <select class="chip" id="tier" aria-label="Vilka ord">
+      <option value="all">Alla 200</option>
+      <option value="1">1–30 · Småord och fällor</option>
+      <option value="2">31–80 · Verb och känslor</option>
+      <option value="3">81–130 · Mat, hem, barn</option>
+      <option value="4">131–170 · Samhället</option>
+      <option value="5">171–200 · Artighet och jobb</option>
+      <option value="ff">⚠ Bara falska vänner</option>
+      <option value="miss">Bara de jag missat</option>
+    </select>
+    <button class="chip" id="dir" aria-pressed="false">Visa danska först</button>
+    <button class="chip" id="shuf" aria-pressed="true">Blanda</button>
+  </div>
+
+  <div class="stage" id="stage"></div>
+
+  <div class="actions" id="actions">
+    <button class="btn no" id="bNo">Kunde inte</button>
+    <button class="btn flip" id="bFlip">Vänd</button>
+    <button class="btn yes" id="bYes">Kunde</button>
+  </div>
+  <div class="keys"><kbd>Mellanslag</kbd> vänd · <kbd>←</kbd> kunde inte · <kbd>→</kbd> kunde · eller svep kortet</div>
+  <div class="foot"><span id="learned"></span><button class="link" id="reset">Nollställ framsteg</button></div>
+</div>
+
+<script>
+const __P=(()=>{try{const p=localStorage.getItem("sundet_profile");return p?p+"::":""}catch(e){return""}})();
+try{localStorage.setItem(__P+"sundet_last","ord");const __w=localStorage.getItem("sundet_profile");if(__w)document.getElementById("whoBadge").textContent="Övar som "+__w}catch(e){}
+
+// sv | da | kommentar | ff (1 = falsk vän)
+const RAW=`inte|ikke||
+jag|jeg||
+vad|hvad|Uttalas ungefär "va"|
+var (frågeord)|hvor||
+hur|hvordan||
+när|hvornår|I frågor. I bisatser: når|
+varför|hvorfor||
+vem|hvem||
+mycket|meget|Uttalas ungefär "majet"|
+många|mange||
+lite|lidt||
+något / någon|noget / nogen||
+också|også||
+kanske|måske||
+bara|bare||
+tack så mycket|mange tak||
+förlåt / ursäkta|undskyld||
+snälla|må jeg få … / vil du ikke …|"Snälla" finns inte på danska|
+rolig|sjov|Rolig på danska betyder lugn|1
+prata|snakke / tale||
+fråga|spørge||
+tycka|synes||
+veta|vide||
+titta|kigge||
+måste|skal / må||
+får inte|må ikke|Tillåtelse uttrycks med "må"|1
+bruka|plejer|Bruge på danska betyder använda|1
+använda|bruge||
+sluta|holde op / stoppe|Slutte på danska betyder avsluta|1
+ni|I|Skrivs med stort I|
+här / där|her / der||
+redan|allerede||
+sedan|bagefter / siden||
+tillsammans|sammen||
+ofta|ofte||
+alltid|altid||
+säga|sige||
+göra|gøre||
+ha|have||
+bli|blive||
+tänka|tænke||
+hitta|finde||
+leta|lede / søge||
+springa|løbe|Springe på danska betyder hoppa|1
+åka|køre / tage|"Tage toget" = åka tåg|
+stanna|blive / stoppe|Stanna kvar = blive, stanna bilen = stoppe|
+vänta|vente||
+hämta|hente||
+lämna|aflevere / forlade|Lämna barnen på förskolan = aflevere|
+glömma|glemme||
+komma ihåg|huske||
+behöva|have brug for||
+orka|gide / kunne overskue||
+skratta|grine|Grina på svenska betyder gråta|1
+gråta|græde||
+leka|lege||
+äta|spise||
+dricka|drikke||
+vakna|vågne||
+tvätta|vaske||
+städa|gøre rent||
+laga mat|lave mad||
+laga (fixa)|reparere / ordne||
+öppna|åbne||
+stänga|lukke||
+skicka|sende||
+hyra|leje||
+byta|skifte / bytte||
+börja|begynde / starte||
+skynda dig|skynd dig||
+bra|godt / fint||
+dålig|dårlig||
+trevlig / mysig|hyggelig||
+tråkig|kedelig||
+ledsen|ked af det||
+arg|sur / vred||
+trött|træt||
+hungrig|sulten||
+kul|sjovt / fedt|Kul på danska är kol|1
+grym|fed / sej|Grim på danska betyder ful|1
+frukost|morgenmad|Frokost på danska är lunch|1
+lunch|frokost||1
+middag|aftensmad||
+mat|mad||
+glass|is|Glas är bara glas|1
+godis|slik||
+kaka|kage||
+smörgås / macka|mad / sandwich||
+matsäck|madpakke||
+potatis|kartofler||
+grönsaker|grøntsager||
+korv|pølse||
+kyckling|kylling||
+gurka|agurk||
+jordgubbar|jordbær||
+mjölk|mælk||
+ägg|æg||
+vatten|vand||
+flicka / tjej|pige||
+pojke / kille|dreng||
+mamma / pappa|mor / far||
+fru|kone||
+sambo|samlever / kæreste||
+kompis|ven||
+förskola, 0–3 år|vuggestue||
+förskola, 3–6 år|børnehave||
+fritids|SFO||
+blöja|ble||
+napp|sut||
+barnvagn|barnevogn||
+leksak|legetøj||
+lägenhet|lejlighed||
+rum|værelse|Rum på danska betyder utrymme|1
+kylskåp|køleskab||
+spis|komfur|"Spis!" betyder "ät!"|1
+ugn|ovn||
+soptunna|skraldespand||
+dammsugare|støvsuger||
+trädgård|have||
+innertak|loft||
+golv|gulv||
+fönster|vindue||
+kudde|pude||
+täcke|dyne||
+handduk|håndklæde||
+tallrik|tallerken||
+sked|ske||
+kläder|tøj||
+byxor|bukser||
+mössa|hue||
+matbutik|supermarked||
+påse|pose||
+kvitto|kvittering / bon||
+rea|udsalg||
+pengar|penge||
+plånbok|pung||
+räkning|regning||
+månadshyra|husleje||
+hyresvärd|udlejer||
+sjuk|syg||
+frisk|rask|Frisk på danska betyder fräsch|1
+läkare|læge||
+vårdcentral|lægehus / egen læge||
+sjukhus|sygehus / hospital||
+tandläkare|tandlæge||
+glasögon|briller||
+tåg|tog||
+flyg|fly||
+hållplats|stoppested||
+gata|gade||
+väg|vej||
+rondell|rundkørsel||
+körkort|kørekort||
+stad|by|By på svenska heter landsby på danska|1
+personnummer|CPR-nummer||
+kommun|kommune||
+blankett|blanket / skema||
+dator|computer||
+mejl|mail||
+semester|ferie|Semester på danska betyder termin|1
+ledig|fri|"Jeg har fri". Ledig = arbetslös eller vakant|1
+helg|weekend||
+kväll|aften||
+vecka|uge||
+timme|time|"En time hos lægen" = en läkartid|1
+i förrgår / i övermorgon|i forgårs / i overmorgen||
+snö|sne||
+väder|vejr||
+blåsigt|blæsende||
+skog|skov||
+varsågod|værsgo||
+tyvärr|desværre||
+självklart|selvfølgelig||
+ingen fara|det er helt i orden||
+det gör inget|det gør ikke noget||
+hej då|hej hej / vi ses||
+grattis|tillykke||
+fika|en kop kaffe (og kage)||
+lagom|tilpas||
+jätte-|kæmpe- / rigtig||
+konstig|mærkelig / underlig||
+snygg|flot / pæn||
+ful|grim||
+fel|forkert|Fejl = ett fel, ett misstag|
+rätt|rigtigt||
+lätt|let / nem||
+svår|svær||
+snabb|hurtig||
+vacker|smuk||
+termin|semester||1
+tenta|eksamen||
+uppsats|opgave||
+handledare|vejleder||
+föreläsning|forelæsning||
+doktorand|ph.d.-studerende||
+lön|løn||
+anställd|ansat||
+möte|møde||
+skrivare|printer||
+arbeta|arbejde||`;
+
+const TIERS=[[1,30],[31,80],[81,130],[131,170],[171,200]];
+const WORDS=RAW.trim().split("\n").map((l,i)=>{const [sv,da,note,ff]=l.split("|");const n=i+1;
+  return {n,sv,da,note:note||"",ff:ff==="1",tier:TIERS.findIndex(([a,b])=>n>=a&&n<=b)+1}});
+
+const store={get(k,d){try{const v=localStorage.getItem(__P+k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(__P+k,JSON.stringify(v))}catch(e){}}};
+let known=new Set(store.get("sd_known",[])), missed=new Set(store.get("sd_missed",[]));
+let opts=Object.assign({tier:"all",daFirst:false,shuffle:true},store.get("sd_opts",{}));
+let queue=[], cur=null, flipped=false, roundTotal=0, roundDone=0;
+
+const $=id=>document.getElementById(id);
+const stage=$("stage");
+
+function save(){store.set("sd_known",[...known]);store.set("sd_missed",[...missed]);store.set("sd_opts",opts)}
+function pool(){const t=opts.tier;
+  if(t==="all")return WORDS; if(t==="ff")return WORDS.filter(w=>w.ff);
+  if(t==="miss")return WORDS.filter(w=>missed.has(w.n));
+  return WORDS.filter(w=>w.tier===+t)}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function startRound(){
+  let p=pool().slice();
+  // ord du redan kan hamnar sist
+  const unk=p.filter(w=>!known.has(w.n)), kn=p.filter(w=>known.has(w.n));
+  queue=opts.shuffle?[...shuffle(unk),...shuffle(kn)]:[...unk,...kn];
+  roundTotal=queue.length; roundDone=0; next();
+}
+
+function face(lang,word,extra){
+  const lab=lang==="sv"?"Svenska":"Danska";
+  return `<div class="meta"><span class="lang">${lab}</span><span>#${word.n}${word.ff?' · <span class="ff">⚠ Falsk vän</span>':''}</span></div>${extra}`;
+}
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+function next(){
+  flipped=false; updateTop();
+  if(!queue.length){cur=null;renderDone();return}
+  cur=queue.shift();
+  const front=opts.daFirst?"da":"sv", back=front==="sv"?"da":"sv";
+  stage.innerHTML=`<div class="card" id="card" tabindex="0" role="button" aria-label="Vänd kortet">
+    <div class="stamp yes">KUNDE</div><div class="stamp nope">IGEN</div>
+    <div class="face front lang-${front}">${face(front,cur,`<div class="word">${esc(cur[front])}</div><div class="hint">Tryck för att vända</div>`)}</div>
+    <div class="face back lang-${back}">${face(back,cur,`<div class="word">${esc(cur[back])}</div><div class="from">${esc(cur[front])}</div>${cur.note?`<div class="note">${esc(cur.note)}</div>`:""}`)}</div>
+  </div>`;
+  $("actions").hidden=false;
+  bindCard($("card"));
+}
+
+function flip(){if(!cur)return;flipped=!flipped;$("card").classList.toggle("flipped",flipped)}
+
+function answer(ok){
+  if(!cur)return;
+  if(ok){known.add(cur.n);missed.delete(cur.n);roundDone++}
+  else{known.delete(cur.n);missed.add(cur.n);
+    // kommer tillbaka om 3–6 kort
+    const pos=Math.min(queue.length,3+Math.floor(Math.random()*4));queue.splice(pos,0,cur)}
+  save();
+  const card=$("card");
+  card.style.transition="transform .3s ease, opacity .3s ease";
+  card.style.transform=`translateX(${ok?120:-120}%) rotate(${ok?14:-14}deg)${flipped?" rotateY(180deg)":""}`;
+  card.style.opacity="0";
+  setTimeout(next,220);
+}
+
+function bindCard(card){
+  let x0=null,y0=null,dx=0,moved=false;
+  card.addEventListener("pointerdown",e=>{x0=e.clientX;y0=e.clientY;dx=0;moved=false;card.setPointerCapture(e.pointerId)});
+  card.addEventListener("pointermove",e=>{if(x0===null)return;dx=e.clientX-x0;const dy=e.clientY-y0;
+    if(!moved&&Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy))moved=true;
+    if(moved){card.classList.add("drag");
+      card.style.transform=`translateX(${dx}px) rotate(${dx/20}deg)${flipped?" rotateY(180deg)":""}`;
+      card.querySelector(".stamp.yes").style.opacity=Math.max(0,Math.min(1,dx/90));
+      card.querySelector(".stamp.nope").style.opacity=Math.max(0,Math.min(1,-dx/90));}});
+  const end=()=>{if(x0===null)return;x0=null;card.classList.remove("drag");
+    if(moved&&Math.abs(dx)>90){answer(dx>0);return}
+    card.style.transform="";card.querySelectorAll(".stamp").forEach(s=>s.style.opacity=0);
+    if(!moved)flip()};
+  card.addEventListener("pointerup",end);card.addEventListener("pointercancel",()=>{moved=false;dx=0;end()});
+}
+
+function renderDone(){
+  $("actions").hidden=true;
+  const m=pool().filter(w=>missed.has(w.n)).length;
+  stage.innerHTML=`<div class="done"><h2>Rundan klar!</h2>
+    <p>${roundTotal} kort genomgångna.${m?` ${m} ord i den här högen har du missat någon gång.`:" Inga missar kvar i den här högen."}</p>
+    <div class="row"><button class="btn yes" id="again">Kör igen</button>${missed.size?'<button class="btn flip" id="onlyMiss">Öva missade</button>':""}</div></div>`;
+  $("again").onclick=startRound;
+  const om=$("onlyMiss"); if(om)om.onclick=()=>{opts.tier="miss";$("tier").value="miss";save();startRound()};
+}
+
+function updateTop(){
+  const p=pool(); const k=p.filter(w=>known.has(w.n)).length, m=p.filter(w=>missed.has(w.n)).length;
+  $("count").textContent=roundTotal?`${Math.min(roundDone+1,roundTotal)} / ${roundTotal}`:"";
+  $("barK").style.width=(p.length?k/p.length*100:0)+"%";
+  $("barM").style.width=(p.length?m/p.length*100:0)+"%";
+  $("learned").textContent=`Du kan ${known.size} av 200 ord`;
+}
+function syncControls(){$("tier").value=opts.tier;
+  $("dir").setAttribute("aria-pressed",opts.daFirst);$("shuf").setAttribute("aria-pressed",opts.shuffle)}
+
+$("bNo").onclick=()=>answer(false);$("bYes").onclick=()=>answer(true);$("bFlip").onclick=flip;
+$("tier").onchange=e=>{opts.tier=e.target.value;save();startRound()};
+$("dir").onclick=()=>{opts.daFirst=!opts.daFirst;syncControls();save();if(cur){queue.unshift(cur);next()}};
+$("shuf").onclick=()=>{opts.shuffle=!opts.shuffle;syncControls();save();startRound()};
+$("reset").onclick=e=>{const b=e.target;
+  if(b.dataset.armed){known.clear();missed.clear();save();b.textContent="Nollställ framsteg";delete b.dataset.armed;
+    if(opts.tier==="miss"){opts.tier="all";syncControls()}startRound()}
+  else{b.dataset.armed="1";b.textContent="Tryck igen för att nollställa";setTimeout(()=>{delete b.dataset.armed;b.textContent="Nollställ framsteg"},3000)}};
+document.addEventListener("keydown",e=>{if(e.target.tagName==="SELECT")return;
+  if(e.key===" "||e.key==="Enter"){e.preventDefault();flip()}
+  else if(e.key==="ArrowRight")answer(true); else if(e.key==="ArrowLeft")answer(false)});
+
+if(opts.tier==="miss"&&!missed.size)opts.tier="all";
+syncControls();startRound();
+</script>
+
+</body>
+</html>

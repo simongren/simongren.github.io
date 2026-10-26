@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#c8102e">
+<title>Sundet</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sundet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* Layout: a strait-shaped masthead (Swedish shore, water, Danish shore), then who-is-practising, then exercise cards in two groups */
+:root{
+  color-scheme:light;
+  --bg:#eef2f5; --surface:#ffffff; --ink:#14232f; --muted:#5d6f7c; --line:#d3dde4; --soft:#e4ebf0;
+  --sv:#0b5fa5; --sv-y:#f2c300; --da:#c8102e; --shore-se:#0b5fa5; --shore-dk:#c8102e; --sea:#9cc3dc; --sea2:#6fa3c4; --ok:#1d7a4f;
+  --shadow:0 14px 34px -20px rgba(20,35,47,.45);
+  --display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f171e; --surface:#18242e; --ink:#e7eef3; --muted:#93a6b4; --line:#2a3a47; --soft:#22313d;
+  --sv:#5fa8e8; --da:#ff6070; --sea:#1e4a66; --sea2:#2c6487; --ok:#4fc58a;
+  --shadow:0 14px 34px -20px rgba(0,0,0,.8); color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0f171e; --surface:#18242e; --ink:#e7eef3; --muted:#93a6b4; --line:#2a3a47; --soft:#22313d;
+  --sv:#5fa8e8; --da:#ff6070; --sea:#1e4a66; --sea2:#2c6487; --ok:#4fc58a;
+  --shadow:0 14px 34px -20px rgba(0,0,0,.8); color-scheme:dark }
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+.wrap{max-width:760px;margin:0 auto;padding-block:20px 40px;display:flex;flex-direction:column;gap:22px}
+
+.mast{position:relative;border-radius:26px;overflow:hidden;background:var(--sea);min-height:190px;
+  display:grid;grid-template-columns:1fr;align-items:end;box-shadow:var(--shadow)}
+.mast canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mast .txt{position:relative;padding:22px 22px 20px;color:#fff}
+.mast h1{font-family:var(--display);font-weight:800;font-size:clamp(2.8rem,12vw,4.4rem);line-height:.9;margin:0;letter-spacing:-.04em;
+  text-shadow:0 2px 18px rgba(10,30,50,.35)}
+.mast p{margin:8px 0 0;font-size:1rem;max-width:34ch;text-shadow:0 1px 10px rgba(10,30,50,.45)}
+.mast .tag{position:absolute;top:16px;font-family:var(--display);font-weight:700;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;
+  color:#fff;padding:4px 10px;border-radius:999px}
+.mast .tag.se{left:16px;background:rgba(0,0,0,.25)} .mast .tag.dk{right:16px;background:rgba(0,0,0,.25)}
+
+.who{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.who .lbl{font-weight:700;margin-right:4px}
+.pchip{font:inherit;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 14px;border-radius:999px;cursor:pointer;font-weight:700}
+.pchip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pchip.x{font-weight:400;color:var(--muted)}
+.add{display:flex;gap:6px}
+.add input{font:inherit;width:9.5em;border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--surface);color:var(--ink)}
+.add button{font:inherit;border:0;border-radius:999px;padding:8px 14px;background:var(--soft);color:var(--ink);cursor:pointer;font-weight:700}
+.whonote{font-size:.85rem;color:var(--muted);margin:-12px 0 0}
+
+.resume{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--surface);border:1px solid var(--line);
+  border-radius:18px;padding:14px 16px;text-decoration:none;color:inherit}
+.resume b{font-family:var(--display);font-size:1.1rem}
+.resume .go{background:var(--da);color:#fff;border-radius:999px;padding:8px 14px;font-weight:700;white-space:nowrap}
+
+h2{font-family:var(--display);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:6px 0 -8px}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:600px){.grid{grid-template-columns:1fr 1fr}.grid>a:last-child:nth-child(odd){grid-column:1/-1}}
+a.ex{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:center;text-decoration:none;color:inherit;
+  background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;transition:transform .15s ease, box-shadow .15s ease}
+a.ex:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+a.ex:focus-visible{outline:3px solid var(--sv);outline-offset:2px}
+.glyph{grid-row:span 3;width:68px;height:68px;border-radius:16px;display:grid;place-items:center;
+  font-family:var(--display);font-weight:800;font-size:1.35rem;letter-spacing:-.03em;color:#fff;background:var(--da)}
+.glyph.sm{font-size:1.02rem}
+.glyph.b{background:var(--sv)} .glyph.d{background:var(--ink);color:var(--bg)}
+.ex h3{margin:0;font-family:var(--display);font-size:1.2rem;letter-spacing:-.01em}
+.ex p{margin:0;color:var(--muted);font-size:.9rem}
+.prog{display:flex;align-items:center;gap:8px;font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.prog .track{flex:1;height:5px;border-radius:3px;background:var(--soft);overflow:hidden;max-width:140px}
+.prog .fill{height:100%;background:var(--ok);width:0}
+footer{font-size:.82rem;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+footer p{margin:0;max-width:62ch}
+@media (prefers-reduced-motion:reduce){a.ex{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="mast" aria-label="Sundet">
+    <canvas id="sea" aria-hidden="true"></canvas>
+    <span class="tag se">Svenska</span><span class="tag dk">Dansk</span>
+    <div class="txt">
+      <h1>Sundet</h1>
+      <p>Från svenska till danska, en kort övning i taget.</p>
+    </div>
+  </section>
+
+  <div class="who" role="group" aria-label="Vem övar?" id="who"></div>
+  <p class="whonote">Var och en får egna framsteg. På en egen telefon behövs inget namn.</p>
+
+  <a class="resume" id="resume" hidden href="#"><span>Fortsätt med <b id="resumeName"></b></span><span class="go">Öppna →</span></a>
+
+  <h2>Ord och meningar</h2>
+  <div class="grid">
+    <a class="ex" href="ord/" data-k="ord">
+      <span class="glyph">hej</span><h3>Ord</h3><p>200 vanliga ord som skiljer sig, med falska vänner.</p>
+      <span class="prog"><span class="track"><span class="fill"></span></span><span class="pt"></span></span></a>
+    <a class="ex" href="meningar/" data-k="meningar">
+      <span class="glyph b sm">B1–C2</span><h3>Meningar</h3><p>200 meningar med uppläsning, från vardag till idiom.</p>
+      <span class="prog"><span class="track"><span class="fill"></span></span><span class="pt"></span></span></a>
+    <a class="ex" href="diktat/" data-k="diktat">
+      <span class="glyph d">a_b</span><h3>Diktat</h3><p>Lyssna, skriv och se ord för ord vad som blev rätt.</p>
+      <span class="prog"><span class="track"><span class="fill"></span></span><span class="pt"></span></span></a>
+  </div>
+
+  <h2>Siffror</h2>
+  <div class="grid">
+    <a class="ex" href="siffror/" data-k="siffror">
+      <span class="glyph">72</span><h3>Siffror</h3><p>Talen 0–100 med fokus på 50–99 och 20-systemet.</p>
+      <span class="prog"><span class="track"><span class="fill"></span></span><span class="pt"></span></span></a>
+    <a class="ex" href="vardag/" data-k="vardag">
+      <span class="glyph b sm">49,50</span><h3>Vardagssiffror</h3><p>Priser, klockslag, telefonnummer och datum i hela meningar.</p>
+      <span class="prog"><span class="track"><span class="fill"></span></span><span class="pt"></span></span></a>
+  </div>
+
+  <footer>
+    <p>Lägg sidan på hemskärmen: i Safari tryck på dela-ikonen och välj "Lägg till på hemskärmen". I Chrome finns samma val i menyn.</p>
+    <p>Framstegen sparas bara i den här webbläsaren.</p>
+  </footer>
+</div>
+
+<script>
+const NAMES={ord:"Ord",meningar:"Meningar",diktat:"Diktat",siffror:"Siffror",vardag:"Vardagssiffror"};
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+const J=(k,d)=>{try{const v=ls.get(k);return v?JSON.parse(v):d}catch(e){return d}};
+let profiles=J("sundet_profiles",[]), active=ls.get("sundet_profile")||"";
+const P=()=>active?active+"::":"";
+
+function renderWho(){const w=document.getElementById("who");
+  let h=`<span class="lbl">Vem övar?</span>`;
+  if(profiles.length){h+=profiles.map(p=>`<button class="pchip" data-p="${p.replace(/"/g,"&quot;")}" aria-pressed="${p===active}">${p.replace(/</g,"&lt;")}</button>`).join("");}
+  h+=`<form class="add" id="addF"><input id="addIn" maxlength="16" placeholder="Lägg till namn" aria-label="Namn"><button>Lägg till</button></form>`;
+  if(active)h+=`<button class="pchip x" id="rm">Ta bort ${active.replace(/</g,"&lt;")}</button>`;
+  w.innerHTML=h;
+  w.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{active=b.dataset.p;ls.set("sundet_profile",active);renderAll()});
+  document.getElementById("addF").onsubmit=e=>{e.preventDefault();const v=document.getElementById("addIn").value.trim().replace(/::/g,"");
+    if(!v)return;if(!profiles.includes(v))profiles.push(v);ls.set("sundet_profiles",JSON.stringify(profiles));active=v;ls.set("sundet_profile",v);renderAll()};
+  const rm=document.getElementById("rm");if(rm){let armed=false;rm.onclick=()=>{
+    if(!armed){armed=true;rm.textContent="Tryck igen (framstegen ligger kvar)";return}
+    profiles=profiles.filter(p=>p!==active);ls.set("sundet_profiles",JSON.stringify(profiles));active=profiles[0]||"";ls.set("sundet_profile",active||null);renderAll()}}}
+
+function progress(){const p=P(),out={};
+  const len=k=>J(p+k,[]).length;
+  out.ord=[len("sd_known")/200,`${len("sd_known")} av 200 ord`];
+  out.meningar=[len("sm_known")/200,`${len("sm_known")} av 200 meningar`];
+  const best=J(p+"dk_best",{}),bv=Object.values(best);
+  out.diktat=[bv.length/200,bv.length?`${bv.length} gjorda · snitt ${Math.round(bv.reduce((a,b)=>a+b,0)/bv.length)} %`:""];
+  const acc=k=>{let r=0,w=0;for(const s of Object.values(J(p+k,{}))){r+=s[0];w+=s[1]}return r+w?[r/(r+w),`${r+w} svar · ${Math.round(r/(r+w)*100)} % rätt`]:[0,""]};
+  out.siffror=acc("sn_stats");out.vardag=acc("sv_stats");return out}
+
+function renderAll(){renderWho();const pr=progress();
+  document.querySelectorAll("a.ex").forEach(a=>{const [f,t]=pr[a.dataset.k]||[0,""];
+    a.querySelector(".fill").style.width=Math.round(f*100)+"%";a.querySelector(".pt").textContent=t||"Inte påbörjad"});
+  const last=ls.get(P()+"sundet_last"),r=document.getElementById("resume");
+  if(last&&NAMES[last]){r.hidden=false;r.href=last+"/";document.getElementById("resumeName").textContent=NAMES[last]}else r.hidden=true}
+renderAll();
+
+// Sundet: svensk kust, vatten, dansk kust
+(function(){const c=document.getElementById("sea"),x=c.getContext("2d");let t=0,raf;
+  const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function size(){const r=c.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);c.width=r.width*d;c.height=r.height*d;x.setTransform(d,0,0,d,0,0)}
+  function shore(W,H,left,col,ph){x.beginPath();const base=left?W*.2:W*.8;
+    x.moveTo(left?0:W,0);x.lineTo(base+(left?1:-1)*W*.08,0);
+    for(let y=0;y<=H;y+=6){const k=Math.sin(y*.045+ph)*10+Math.sin(y*.13+ph*2)*4;x.lineTo(base+(left?1:-1)*(W*.08-y*.18)+k,y)}
+    x.lineTo(left?0:W,H);x.closePath();x.fillStyle=col;x.fill()}
+  function draw(){const W=c.clientWidth,H=c.clientHeight;x.clearRect(0,0,W,H);
+    x.fillStyle=css("--sea");x.fillRect(0,0,W,H);
+    x.strokeStyle=css("--sea2");x.lineWidth=2;
+    for(let i=0;i<7;i++){const y=22+i*(H/7);x.beginPath();
+      for(let X=0;X<=W;X+=8){const yy=y+Math.sin(X*.03+t*.9+i)*4;X?x.lineTo(X,yy):x.moveTo(X,yy)}x.globalAlpha=.55;x.stroke();x.globalAlpha=1}
+    shore(W,H,true,css("--shore-se"),1.3);shore(W,H,false,css("--shore-dk"),4.1);
+    x.fillStyle=css("--sv-y");x.fillRect(0,H*.38,W*.16,10);x.fillRect(W*.06,0,10,H);
+    x.fillStyle="#fff";x.fillRect(W*.88,0,10,H);x.fillRect(W*.84,H*.38,W*.2,10);
+    if(!reduce){t+=.02;raf=requestAnimationFrame(draw)}}
+  size();draw();addEventListener("resize",()=>{size();if(reduce)draw()});
+  matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",()=>reduce&&draw());
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)cancelAnimationFrame(raf);else if(!reduce){cancelAnimationFrame(raf);draw()}});
+})();
+</script>
+</body>
+</html>

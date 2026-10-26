@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#c8102e">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="icon" href="../icon-192.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<style>html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}
+.backlink{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:.9rem;font-weight:700;color:var(--muted,#5d6f7c);text-decoration:none;padding:4px 0}
+.backlink:hover{color:var(--ink,#14232f)}.who-badge{font-size:.8rem;color:var(--muted,#5d6f7c);margin-left:auto}
+.topnav{display:flex;align-items:center;gap:10px;margin-bottom:-4px}</style>
+<title>Sundet – siffror i vardagen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* Layout: one centred column; category filter, one listening card, answer below it */
+:root{
+  --bg:#eef2f5; --surface:#ffffff; --ink:#14232f; --muted:#5d6f7c; --line:#d3dde4; --soft:#e4ebf0;
+  --sv:#0b5fa5; --da:#c8102e; --ok:#1d7a4f; --no:#b4441f; --near:#9a6a00; --near-bg:#fff4d6; --hl-bg:#fdecee; --hl:#a30d25; --ok-bg:#e3f4ea; --no-bg:#fbe9e2;
+  --shadow:0 18px 40px -18px rgba(20,35,47,.35);
+  --display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f171e; --surface:#18242e; --ink:#e7eef3; --muted:#93a6b4; --line:#2a3a47; --soft:#22313d;
+  --sv:#5fa8e8; --da:#ff6070; --ok:#4fc58a; --no:#ff8a5c; --near:#f2c35b; --near-bg:#3a3018; --hl-bg:#3a1a20; --hl:#ff9aa6; --ok-bg:#163327; --no-bg:#3a2216;
+  --shadow:0 18px 40px -18px rgba(0,0,0,.7); color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0f171e; --surface:#18242e; --ink:#e7eef3; --muted:#93a6b4; --line:#2a3a47; --soft:#22313d;
+  --sv:#5fa8e8; --da:#ff6070; --ok:#4fc58a; --no:#ff8a5c; --near:#f2c35b; --near-bg:#3a3018; --hl-bg:#3a1a20; --hl:#ff9aa6; --ok-bg:#163327; --no-bg:#3a2216;
+  --shadow:0 18px 40px -18px rgba(0,0,0,.7); color-scheme:dark }
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+.app{max-width:580px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;gap:14px;padding-block:18px 22px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-family:var(--display);font-weight:800;font-size:1.6rem;margin:0;letter-spacing:-.02em}
+h1 .s{color:var(--sv)} h1 .d{color:var(--da)}
+.count{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.9rem}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;display:flex}
+.bar i{display:block;height:100%} .bar .k{background:var(--ok)} .bar .m{background:var(--no)}
+.seg{display:grid;gap:4px;background:var(--soft);padding:4px;border-radius:14px}
+.seg button{font:inherit;font-family:var(--display);font-weight:700;font-size:.95rem;border:0;background:transparent;color:var(--muted);
+  padding:9px 2px;border-radius:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}
+.seg small{font-family:var(--body);font-weight:400;font-size:.68rem}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 2px 8px -3px rgba(0,0,0,.25)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:7px 12px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--sv);outline-offset:2px}
+.card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);
+  padding:22px;display:flex;flex-direction:column;gap:16px;overflow:hidden;min-height:330px}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:linear-gradient(90deg,var(--da) 0 34%,#fff 34% 40%,var(--da) 40%)}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:6px}
+.meta b{color:var(--da)}
+.center{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.play{display:inline-flex;align-items:center;gap:10px;font:inherit;font-weight:700;border:0;border-radius:999px;padding:10px 18px 10px 12px;background:var(--da);color:#fff;cursor:pointer}
+.play.huge{padding:18px 28px 18px 22px;font-size:1.1rem}
+.play svg{width:26px;height:26px}
+.play .eq{display:none} .play.on .ic{display:none} .play.on .eq{display:inline-flex}
+.eq{gap:3px;align-items:flex-end;height:18px;width:26px;justify-content:center}
+.eq i{width:4px;background:#fff;border-radius:2px;animation:eq .9s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:.15s}.eq i:nth-child(3){animation-delay:.3s}
+@keyframes eq{0%,100%{height:5px}50%{height:18px}}
+.ghost{font:inherit;font-size:.88rem;background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:7px 12px;cursor:pointer}
+.btn{font:inherit;font-weight:700;font-size:1rem;border:0;border-radius:16px;padding:16px 12px;cursor:pointer;color:#fff;min-height:56px}
+.btn.go{background:var(--ink);color:var(--bg)} .btn.flip{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.btn:active{transform:scale(.97)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hint{color:var(--muted);font-size:.88rem;line-height:1.4}
+.verdict{font-family:var(--display);font-weight:800;font-size:1.3rem}
+.verdict.ok{color:var(--ok)} .verdict.no{color:var(--no)} .verdict.near{color:var(--near)}
+.foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}
+.link{font:inherit;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:0}
+.keys{text-align:center;font-size:.8rem;color:var(--muted)}
+kbd{font-family:inherit;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:var(--surface)}
+@media (hover:none){.keys{display:none}}
+@media (prefers-reduced-motion:reduce){.eq i{animation:none;height:12px}}
+
+.cats{grid-template-columns:repeat(3,1fr)}
+@media (min-width:520px){.cats{grid-template-columns:repeat(6,1fr)}}
+.ans{display:flex;gap:8px;width:100%;max-width:320px}
+.ans input{flex:1;min-width:0;font:inherit;font-family:var(--display);font-weight:700;font-size:1.5rem;text-align:center;
+  border:2px solid var(--line);border-radius:14px;padding:10px;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+.ans input:focus{border-color:var(--da);outline:none}
+.ans button{font:inherit;font-weight:700;border:0;border-radius:14px;padding:0 18px;background:var(--ink);color:var(--bg);cursor:pointer}
+.reveal{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.answer{font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,11vw,3.2rem);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.sentence{font-size:1.15rem;line-height:1.45;max-width:34ch;text-wrap:balance}
+.sentence mark{background:var(--hl-bg);color:var(--hl);font-weight:700;border-radius:6px;padding:1px 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.you{font-size:.9rem;color:var(--muted)}
+.tip{background:var(--soft);border-radius:12px;padding:8px 12px;font-size:.9rem;line-height:1.4;max-width:42ch}
+.done .score{font-family:var(--display);font-weight:800;font-size:3rem;font-variant-numeric:tabular-nums}
+</style>
+
+</head>
+<body>
+<div class="app">
+  <nav class="topnav"><a class="backlink" href="../">← Alla övningar</a><span class="who-badge" id="whoBadge"></span></nav>
+  <header>
+    <h1><span class="s">Sv</span>→<span class="d">Da</span> · Vardagssiffror</h1>
+    <span class="count" id="count"></span>
+  </header>
+  <div class="seg cats" role="group" aria-label="Kategorier">
+    <button data-c="all">Allt<small>blandat</small></button>
+    <button data-c="pris">Priser<small>kr og øre</small></button>
+    <button data-c="tid">Klockan<small>kvart i…</small></button>
+    <button data-c="tlf">Telefon<small>i par</small></button>
+    <button data-c="dato">Datum<small>år, dagar</small></button>
+    <button data-c="antal">Antal<small>%, år, km</small></button>
+  </div>
+  <div class="bar" aria-hidden="true"><i class="k" id="barK"></i><i class="m" id="barM"></i></div>
+  <div class="chips">
+    <button class="chip" id="len">Runda: 20</button>
+    <button class="chip" id="speed">Tempo 1×</button>
+  </div>
+
+  <div id="stage"></div>
+  <div class="actions" id="actions"></div>
+  <div class="keys"><kbd>Enter</kbd> rätta / nästa · <kbd>P</kbd> spela igen</div>
+  <div class="foot"><span id="learned"></span><button class="link" id="reset">Nollställ framsteg</button></div>
+</div>
+
+<script>
+const __P=(()=>{try{const p=localStorage.getItem("sundet_profile");return p?p+"::":""}catch(e){return""}})();
+try{localStorage.setItem(__P+"sundet_last","vardag");const __w=localStorage.getItem("sundet_profile");if(__w)document.getElementById("whoBadge").textContent="Övar som "+__w}catch(e){}
+
+const DATA=[{"cat": "pris", "da": "Det bliver [[treogtredive kroner og femogtyve øre]] i alt.", "ans": "33.25", "kind": "price", "disp": "33,25 kr", "hint": "Kronor och öre sägs var för sig.", "n": 1}, {"cat": "pris", "da": "Det bliver [[fireogtyve femoghalvfems]], tak.", "ans": "24.95", "kind": "price", "disp": "24,95 kr", "hint": "På prislappar säger man ofta bara två tal: kronor och öre.", "n": 2}, {"cat": "pris", "da": "Det koster [[fire tusind kroner]].", "ans": "4000", "kind": "price", "disp": "4 000 kr", "hint": "Hundrade och tusen fungerar som på svenska, men tiotalet följer 20-systemet.", "n": 3}, {"cat": "pris", "da": "Det bliver [[fireoghalvtreds kroner og halvtreds øre]], tak.", "ans": "54.50", "kind": "price", "disp": "54,50 kr", "hint": "Kronor och öre sägs var för sig.", "n": 4}, {"cat": "pris", "da": "Det bliver [[treoghalvtreds femoghalvfjerds]], tak.", "ans": "53.75", "kind": "price", "disp": "53,75 kr", "hint": "På prislappar säger man ofta bara två tal: kronor och öre.", "n": 5}, {"cat": "pris", "da": "Det bliver [[tusind syv hundrede og halvtreds kroner]], tak.", "ans": "1750", "kind": "price", "disp": "1 750 kr", "hint": "Hundrade och tusen fungerar som på svenska, men tiotalet följer 20-systemet.", "n": 6}, {"cat": "pris", "da": "Bogen koster [[fireogtres kroner og femogtyve øre]].", "ans": "64.25", "kind": "price", "disp": "64,25 kr", "hint": "Kronor och öre sägs var för sig.", "n": 7}, {"cat": "pris", "da": "Den koster kun [[nioghalvtreds femoghalvfjerds]] i dag.", "ans": "59.75", "kind": "price", "disp": "59,75 kr", "hint": "På prislappar säger man ofta bara två tal: kronor och öre.", "n": 8}, {"cat": "pris", "da": "Det bliver [[ni hundrede og seksogtyve kroner]], tak.", "ans": "926", "kind": "price", "disp": "926 kr", "hint": "Hundrade och tusen fungerar som på svenska, men tiotalet följer 20-systemet.", "n": 9}, {"cat": "pris", "da": "Det bliver [[halvfems kroner og halvtreds øre]], tak.", "ans": "90.50", "kind": "price", "disp": "90,50 kr", "hint": "Kronor och öre sägs var för sig.", "n": 10}, {"cat": "pris", "da": "Det bliver [[femoghalvfems halvtreds]] i alt.", "ans": "95.50", "kind": "price", "disp": "95,50 kr", "hint": "På prislappar säger man ofta bara två tal: kronor och öre.", "n": 11}, {"cat": "pris", "da": "Det koster [[otte hundrede og syvoghalvfjerds kroner]].", "ans": "877", "kind": "price", "disp": "877 kr", "hint": "Hundrade och tusen fungerar som på svenska, men tiotalet följer 20-systemet.", "n": 12}, {"cat": "pris", "da": "Det bliver [[nioghalvfjerds kroner og femoghalvfjerds øre]] i alt.", "ans": "79.75", "kind": "price", "disp": "79,75 kr", "hint": "Kronor och öre sägs var för sig.", "n": 13}, {"cat": "pris", "da": "Billetten koster [[enogtres femoghalvfjerds]].", "ans": "61.75", "kind": "price", "disp": "61,75 kr", "hint": "På prislappar säger man ofta bara två tal: kronor och öre.", "n": 14}, {"cat": "pris", "da": "En kop kaffe koster [[fem hundrede og enoghalvfjerds kroner]].", "ans": "571", "kind": "price", "disp": "571 kr", "hint": "Hundrade och tusen fungerar som på svenska, men tiotalet följer 20-systemet.", "n": 15}, {"cat": "pris", "da": "Prisen er [[fireoghalvtreds kroner og femogtyve øre]].", "ans": "54.25", "kind": "price", "disp": "54,25 kr", "hint": "Kronor och öre sägs var för sig.", "n": 16}, {"cat": "pris", "da": "Bogen koster [[enoghalvfjerds halvtreds]].", "ans": "71.50", "kind": "price", "disp": "71,50 kr", "hint": "På prislappar säger man ofta bara två tal: kronor och öre.", "n": 17}, {"cat": "pris", "da": "Prisen er [[to hundrede og seksogfirs kroner]].", "ans": "286", "kind": "price", "disp": "286 kr", "hint": "Hundrade och tusen fungerar som på svenska, men tiotalet följer 20-systemet.", "n": 18}, {"cat": "pris", "da": "Det bliver [[tooghalvfjerds kroner og femoghalvfems øre]] i alt.", "ans": "72.95", "kind": "price", "disp": "72,95 kr", "hint": "Kronor och öre sägs var för sig.", "n": 19}, {"cat": "pris", "da": "Prisen er [[femoghalvtreds femoghalvfems]].", "ans": "55.95", "kind": "price", "disp": "55,95 kr", "hint": "På prislappar säger man ofta bara två tal: kronor och öre.", "n": 20}, {"cat": "pris", "da": "Prisen er [[to hundrede og fireoghalvfems kroner]].", "ans": "294", "kind": "price", "disp": "294 kr", "hint": "Hundrade och tusen fungerar som på svenska, men tiotalet följer 20-systemet.", "n": 21}, {"cat": "pris", "da": "Billetten koster [[treoghalvfems kroner og femoghalvfems øre]].", "ans": "93.95", "kind": "price", "disp": "93,95 kr", "hint": "Kronor och öre sägs var för sig.", "n": 22}, {"cat": "pris", "da": "Billetten koster [[tooghalvfems femoghalvfems]].", "ans": "92.95", "kind": "price", "disp": "92,95 kr", "hint": "På prislappar säger man ofta bara två tal: kronor och öre.", "n": 23}, {"cat": "pris", "da": "Det koster [[seks tusind hundrede kroner]].", "ans": "6100", "kind": "price", "disp": "6 100 kr", "hint": "Hundrade och tusen fungerar som på svenska, men tiotalet följer 20-systemet.", "n": 24}, {"cat": "pris", "da": "Det bliver [[treogtres kroner og femoghalvfjerds øre]], tak.", "ans": "63.75", "kind": "price", "disp": "63,75 kr", "hint": "Kronor och öre sägs var för sig.", "n": 25}, {"cat": "pris", "da": "Den koster kun [[femoghalvfjerds femoghalvfems]] i dag.", "ans": "75.95", "kind": "price", "disp": "75,95 kr", "hint": "På prislappar säger man ofta bara två tal: kronor och öre.", "n": 26}, {"cat": "pris", "da": "Prisen er [[otte hundrede og syvogtres kroner]].", "ans": "867", "kind": "price", "disp": "867 kr", "hint": "Hundrade och tusen fungerar som på svenska, men tiotalet följer 20-systemet.", "n": 27}, {"cat": "pris", "da": "Den koster kun [[otteogfyrre kroner og femoghalvfjerds øre]] i dag.", "ans": "48.75", "kind": "price", "disp": "48,75 kr", "hint": "Kronor och öre sägs var för sig.", "n": 28}, {"cat": "pris", "da": "Bogen koster [[toogfyrre femoghalvfems]].", "ans": "42.95", "kind": "price", "disp": "42,95 kr", "hint": "På prislappar säger man ofta bara två tal: kronor och öre.", "n": 29}, {"cat": "pris", "da": "En kop kaffe koster [[tre hundrede og tooghalvfems kroner]].", "ans": "392", "kind": "price", "disp": "392 kr", "hint": "Hundrade och tusen fungerar som på svenska, men tiotalet följer 20-systemet.", "n": 30}, {"cat": "tid", "da": "Kan du komme klokken [[halv fire]]?", "ans": "3:30", "kind": "time12", "disp": "3:30 / 15:30", "hint": "Halv fire = 15.30, precis som på svenska.", "n": 31}, {"cat": "tid", "da": "Mødet starter [[kvart i ti]].", "ans": "9:45", "kind": "time12", "disp": "9:45 / 21:45", "hint": "Halv fire = 15.30, precis som på svenska.", "n": 32}, {"cat": "tid", "da": "Børnehaven lukker [[halv fem]].", "ans": "4:30", "kind": "time12", "disp": "4:30 / 16:30", "hint": "Halv fire = 15.30, precis som på svenska.", "n": 33}, {"cat": "tid", "da": "Mødet starter [[fem minutter over syv]].", "ans": "7:05", "kind": "time12", "disp": "7:05 / 19:05", "hint": "Halv fire = 15.30, precis som på svenska.", "n": 34}, {"cat": "tid", "da": "Børnehaven lukker [[fem minutter i ti]].", "ans": "9:55", "kind": "time12", "disp": "9:55 / 21:55", "hint": "Halv fire = 15.30, precis som på svenska.", "n": 35}, {"cat": "tid", "da": "Bussen kører [[fem minutter over tolv]].", "ans": "12:05", "kind": "time12", "disp": "12:05 / 12:05", "hint": "Halv fire = 15.30, precis som på svenska.", "n": 36}, {"cat": "tid", "da": "Kan du komme klokken [[halv elleve]]?", "ans": "10:30", "kind": "time12", "disp": "10:30 / 22:30", "hint": "Halv fire = 15.30, precis som på svenska.", "n": 37}, {"cat": "tid", "da": "Kan du komme klokken [[fem minutter over elleve]]?", "ans": "11:05", "kind": "time12", "disp": "11:05 / 23:05", "hint": "Halv fire = 15.30, precis som på svenska.", "n": 38}, {"cat": "tid", "da": "Kan du komme klokken [[ti minutter over syv]]?", "ans": "7:10", "kind": "time12", "disp": "7:10 / 19:10", "hint": "Halv fire = 15.30, precis som på svenska.", "n": 39}, {"cat": "tid", "da": "Jeg ringer til dig [[tyve minutter i to]].", "ans": "1:40", "kind": "time12", "disp": "1:40 / 13:40", "hint": "Halv fire = 15.30, precis som på svenska.", "n": 40}, {"cat": "tid", "da": "Børnehaven lukker [[halv syv]].", "ans": "6:30", "kind": "time12", "disp": "6:30 / 18:30", "hint": "Halv fire = 15.30, precis som på svenska.", "n": 41}, {"cat": "tid", "da": "Kan du komme klokken [[fem minutter over halv to]]?", "ans": "1:35", "kind": "time12", "disp": "1:35 / 13:35", "hint": "Halv fire = 15.30, precis som på svenska.", "n": 42}, {"cat": "tid", "da": "Mødet starter [[kvart over tre]].", "ans": "3:15", "kind": "time12", "disp": "3:15 / 15:15", "hint": "Halv fire = 15.30, precis som på svenska.", "n": 43}, {"cat": "tid", "da": "Vi mødes klokken [[halv ti]].", "ans": "9:30", "kind": "time12", "disp": "9:30 / 21:30", "hint": "Halv fire = 15.30, precis som på svenska.", "n": 44}, {"cat": "tid", "da": "Bussen kører [[kvart i et]].", "ans": "12:45", "kind": "time12", "disp": "12:45 / 12:45", "hint": "Halv fire = 15.30, precis som på svenska.", "n": 45}, {"cat": "tid", "da": "Bussen kører [[fem minutter i to]].", "ans": "1:55", "kind": "time12", "disp": "1:55 / 13:55", "hint": "Halv fire = 15.30, precis som på svenska.", "n": 46}, {"cat": "tid", "da": "Børnehaven lukker [[kvart over et]].", "ans": "1:15", "kind": "time12", "disp": "1:15 / 13:15", "hint": "Halv fire = 15.30, precis som på svenska.", "n": 47}, {"cat": "tid", "da": "Børnehaven lukker [[ti minutter over ti]].", "ans": "10:10", "kind": "time12", "disp": "10:10 / 22:10", "hint": "Halv fire = 15.30, precis som på svenska.", "n": 48}, {"cat": "tid", "da": "Mødet starter [[ti minutter i halv elleve]].", "ans": "10:20", "kind": "time12", "disp": "10:20 / 22:20", "hint": "Halv fire = 15.30, precis som på svenska.", "n": 49}, {"cat": "tid", "da": "Kan du komme klokken [[fem minutter i ti]]?", "ans": "9:55", "kind": "time12", "disp": "9:55 / 21:55", "hint": "Halv fire = 15.30, precis som på svenska.", "n": 50}, {"cat": "tid", "da": "Flyet lander klokken [[ni nul otte]].", "ans": "9:08", "kind": "time24", "disp": "9:08", "hint": "Officiella tider läses som två tal: timmar och minuter.", "n": 51}, {"cat": "tid", "da": "Flyet lander klokken [[tyve enogtredive]].", "ans": "20:31", "kind": "time24", "disp": "20:31", "hint": "Officiella tider läses som två tal: timmar och minuter.", "n": 52}, {"cat": "tid", "da": "Toget afgår klokken [[femten nul seks]].", "ans": "15:06", "kind": "time24", "disp": "15:06", "hint": "Officiella tider läses som två tal: timmar och minuter.", "n": 53}, {"cat": "tid", "da": "Flyet lander klokken [[ni otteogfyrre]].", "ans": "9:48", "kind": "time24", "disp": "9:48", "hint": "Officiella tider läses som två tal: timmar och minuter.", "n": 54}, {"cat": "tid", "da": "Forelæsningen begynder klokken [[fjorten enogtredive]].", "ans": "14:31", "kind": "time24", "disp": "14:31", "hint": "Officiella tider läses som två tal: timmar och minuter.", "n": 55}, {"cat": "tid", "da": "Toget afgår klokken [[elleve fireogtredive]].", "ans": "11:34", "kind": "time24", "disp": "11:34", "hint": "Officiella tider läses som två tal: timmar och minuter.", "n": 56}, {"cat": "tid", "da": "Flyet lander klokken [[tolv fireogtredive]].", "ans": "12:34", "kind": "time24", "disp": "12:34", "hint": "Officiella tider läses som två tal: timmar och minuter.", "n": 57}, {"cat": "tid", "da": "Forelæsningen begynder klokken [[ti femogfyrre]].", "ans": "10:45", "kind": "time24", "disp": "10:45", "hint": "Officiella tider läses som två tal: timmar och minuter.", "n": 58}, {"cat": "tid", "da": "Forelæsningen begynder klokken [[seks niogfyrre]].", "ans": "6:49", "kind": "time24", "disp": "6:49", "hint": "Officiella tider läses som två tal: timmar och minuter.", "n": 59}, {"cat": "tid", "da": "Toget afgår klokken [[femten toogfyrre]].", "ans": "15:42", "kind": "time24", "disp": "15:42", "hint": "Officiella tider läses som två tal: timmar och minuter.", "n": 60}, {"cat": "tlf", "da": "Ring til lægehuset på [[treoghalvtreds, atten, nul tre, fireogtres]].", "ans": "53180364", "kind": "digits", "disp": "53 18 03 64", "hint": "Telefonnummer läses två siffror i taget.", "n": 61}, {"cat": "tlf", "da": "Børnehavens nummer er [[firs, sytten, nul tre, niogfirs]].", "ans": "80170389", "kind": "digits", "disp": "80 17 03 89", "hint": "Telefonnummer läses två siffror i taget.", "n": 62}, {"cat": "tlf", "da": "Ring til lægehuset på [[femogfyrre, nul en, fireogfyrre, nul ni]].", "ans": "45014409", "kind": "digits", "disp": "45 01 44 09", "hint": "Telefonnummer läses två siffror i taget.", "n": 63}, {"cat": "tlf", "da": "Du kan ringe til mig på [[niogtredive, seksoghalvfems, syvogtyve, nul otte]].", "ans": "39962708", "kind": "digits", "disp": "39 96 27 08", "hint": "Telefonnummer läses två siffror i taget.", "n": 64}, {"cat": "tlf", "da": "Børnehavens nummer er [[syvogtyve, nul otte, niogfyrre, halvtreds]].", "ans": "27084950", "kind": "digits", "disp": "27 08 49 50", "hint": "Telefonnummer läses två siffror i taget.", "n": 65}, {"cat": "tlf", "da": "Ring til lægehuset på [[nioghalvfems, nul otte, tretten, nul en]].", "ans": "99081301", "kind": "digits", "disp": "99 08 13 01", "hint": "Telefonnummer läses två siffror i taget.", "n": 66}, {"cat": "tlf", "da": "Mit nummer er [[otteoghalvfems, nul syv, nul tre, nul tre]].", "ans": "98070303", "kind": "digits", "disp": "98 07 03 03", "hint": "Telefonnummer läses två siffror i taget.", "n": 67}, {"cat": "tlf", "da": "Ring til lægehuset på [[syvogfyrre, femten, seksoghalvtreds, nul otte]].", "ans": "47155608", "kind": "digits", "disp": "47 15 56 08", "hint": "Telefonnummer läses två siffror i taget.", "n": 68}, {"cat": "tlf", "da": "Mit nummer er [[treoghalvfjerds, nul fem, enoghalvtreds, elleve]].", "ans": "73055111", "kind": "digits", "disp": "73 05 51 11", "hint": "Telefonnummer läses två siffror i taget.", "n": 69}, {"cat": "tlf", "da": "Ring til lægehuset på [[treogfyrre, otteogfyrre, femten, fireoghalvfems]].", "ans": "43481594", "kind": "digits", "disp": "43 48 15 94", "hint": "Telefonnummer läses två siffror i taget.", "n": 70}, {"cat": "tlf", "da": "Du kan ringe til mig på [[tredive, sytten, fireogtredive, seksogtyve]].", "ans": "30173426", "kind": "digits", "disp": "30 17 34 26", "hint": "Telefonnummer läses två siffror i taget.", "n": 71}, {"cat": "tlf", "da": "Udlejeren har nummer [[nioghalvtreds, otteogtres, toogtyve, nul syv]].", "ans": "59682207", "kind": "digits", "disp": "59 68 22 07", "hint": "Telefonnummer läses två siffror i taget.", "n": 72}, {"cat": "tlf", "da": "Ring til lægehuset på [[nioghalvtreds, tolv, fireoghalvtreds, otteogfyrre]].", "ans": "59125448", "kind": "digits", "disp": "59 12 54 48", "hint": "Telefonnummer läses två siffror i taget.", "n": 73}, {"cat": "tlf", "da": "Du kan ringe til mig på [[femogtyve, fjorten, fjorten, firs]].", "ans": "25141480", "kind": "digits", "disp": "25 14 14 80", "hint": "Telefonnummer läses två siffror i taget.", "n": 74}, {"cat": "tlf", "da": "Du kan ringe til mig på [[fireogfirs, femoghalvtreds, fireogtres, nul fem]].", "ans": "84556405", "kind": "digits", "disp": "84 55 64 05", "hint": "Telefonnummer läses två siffror i taget.", "n": 75}, {"cat": "tlf", "da": "Mit nummer er [[seksoghalvtreds, femoghalvfems, femogfyrre, otteoghalvtreds]].", "ans": "56954558", "kind": "digits", "disp": "56 95 45 58", "hint": "Telefonnummer läses två siffror i taget.", "n": 76}, {"cat": "tlf", "da": "Mit nummer er [[otteogfirs, enogfirs, fjorten, nul syv]].", "ans": "88811407", "kind": "digits", "disp": "88 81 14 07", "hint": "Telefonnummer läses två siffror i taget.", "n": 77}, {"cat": "tlf", "da": "Ring til lægehuset på [[enogfirs, niogfirs, niogtres, nul tre]].", "ans": "81896903", "kind": "digits", "disp": "81 89 69 03", "hint": "Telefonnummer läses två siffror i taget.", "n": 78}, {"cat": "tlf", "da": "Du kan ringe til mig på [[seksogfirs, atten, nul otte, treogtredive]].", "ans": "86180833", "kind": "digits", "disp": "86 18 08 33", "hint": "Telefonnummer läses två siffror i taget.", "n": 79}, {"cat": "tlf", "da": "Ring til lægehuset på [[syvogfirs, treoghalvfjerds, enogfirs, nul to]].", "ans": "87738102", "kind": "digits", "disp": "87 73 81 02", "hint": "Telefonnummer läses två siffror i taget.", "n": 80}, {"cat": "dato", "da": "Jeg er født i [[atten hundrede og halvfems]].", "ans": "1890", "kind": "digits", "disp": "1890", "hint": "Årtal före 2000 sägs som '19 hundra och …'.", "n": 81}, {"cat": "dato", "da": "Jeg er født i [[nitten hundrede og seksogfyrre]].", "ans": "1946", "kind": "digits", "disp": "1946", "hint": "Årtal före 2000 sägs som '19 hundra och …'.", "n": 82}, {"cat": "dato", "da": "Hun flyttede til Danmark i [[to tusind]].", "ans": "2000", "kind": "digits", "disp": "2000", "hint": "Årtal före 2000 sägs som '19 hundra och …'.", "n": 83}, {"cat": "dato", "da": "Loven blev vedtaget i [[atten hundrede og syvoghalvfems]].", "ans": "1897", "kind": "digits", "disp": "1897", "hint": "Årtal före 2000 sägs som '19 hundra och …'.", "n": 84}, {"cat": "dato", "da": "Hun flyttede til Danmark i [[atten hundrede og nioghalvtreds]].", "ans": "1859", "kind": "digits", "disp": "1859", "hint": "Årtal före 2000 sägs som '19 hundra och …'.", "n": 85}, {"cat": "dato", "da": "Hun flyttede til Danmark i [[nitten hundrede og treoghalvtreds]].", "ans": "1953", "kind": "digits", "disp": "1953", "hint": "Årtal före 2000 sägs som '19 hundra och …'.", "n": 86}, {"cat": "dato", "da": "Loven blev vedtaget i [[atten hundrede og niogtres]].", "ans": "1869", "kind": "digits", "disp": "1869", "hint": "Årtal före 2000 sägs som '19 hundra och …'.", "n": 87}, {"cat": "dato", "da": "Loven blev vedtaget i [[atten hundrede og halvfems]].", "ans": "1890", "kind": "digits", "disp": "1890", "hint": "Årtal före 2000 sägs som '19 hundra och …'.", "n": 88}, {"cat": "dato", "da": "Huset er bygget i [[nitten hundrede og syvogfyrre]].", "ans": "1947", "kind": "digits", "disp": "1947", "hint": "Årtal före 2000 sägs som '19 hundra och …'.", "n": 89}, {"cat": "dato", "da": "Loven blev vedtaget i [[to tusind og en]].", "ans": "2001", "kind": "digits", "disp": "2001", "hint": "Årtal före 2000 sägs som '19 hundra och …'.", "n": 90}, {"cat": "dato", "da": "Hun flyttede til Danmark i [[nitten hundrede og otteoghalvfjerds]].", "ans": "1978", "kind": "digits", "disp": "1978", "hint": "Årtal före 2000 sägs som '19 hundra och …'.", "n": 91}, {"cat": "dato", "da": "Huset er bygget i [[nitten hundrede og enogfirs]].", "ans": "1981", "kind": "digits", "disp": "1981", "hint": "Årtal före 2000 sägs som '19 hundra och …'.", "n": 92}, {"cat": "dato", "da": "Hun flyttede til Danmark i [[nitten hundrede og tre]].", "ans": "1903", "kind": "digits", "disp": "1903", "hint": "Årtal före 2000 sägs som '19 hundra och …'.", "n": 93}, {"cat": "dato", "da": "Vi rejser hjem den [[niende november]].", "ans": "9/11", "kind": "date", "disp": "9/11", "hint": "Datum sägs med ordningstal: den treogtyvende = den 23:e.", "n": 94}, {"cat": "dato", "da": "Vi rejser hjem den [[sekstende februar]].", "ans": "16/2", "kind": "date", "disp": "16/2", "hint": "Datum sägs med ordningstal: den treogtyvende = den 23:e.", "n": 95}, {"cat": "dato", "da": "Fristen er den [[tredivte april]].", "ans": "30/4", "kind": "date", "disp": "30/4", "hint": "Datum sägs med ordningstal: den treogtyvende = den 23:e.", "n": 96}, {"cat": "dato", "da": "Fristen er den [[ottende juni]].", "ans": "8/6", "kind": "date", "disp": "8/6", "hint": "Datum sägs med ordningstal: den treogtyvende = den 23:e.", "n": 97}, {"cat": "dato", "da": "Mødet er den [[syvogtyvende april]].", "ans": "27/4", "kind": "date", "disp": "27/4", "hint": "Datum sägs med ordningstal: den treogtyvende = den 23:e.", "n": 98}, {"cat": "dato", "da": "Vi rejser hjem den [[treogtyvende juni]].", "ans": "23/6", "kind": "date", "disp": "23/6", "hint": "Datum sägs med ordningstal: den treogtyvende = den 23:e.", "n": 99}, {"cat": "dato", "da": "Fristen er den [[seksogtyvende januar]].", "ans": "26/1", "kind": "date", "disp": "26/1", "hint": "Datum sägs med ordningstal: den treogtyvende = den 23:e.", "n": 100}, {"cat": "dato", "da": "Hun har fødselsdag den [[syvogtyvende juli]].", "ans": "27/7", "kind": "date", "disp": "27/7", "hint": "Datum sägs med ordningstal: den treogtyvende = den 23:e.", "n": 101}, {"cat": "dato", "da": "Hun har fødselsdag den [[anden maj]].", "ans": "2/5", "kind": "date", "disp": "2/5", "hint": "Datum sägs med ordningstal: den treogtyvende = den 23:e.", "n": 102}, {"cat": "dato", "da": "Hun har fødselsdag den [[treogtyvende februar]].", "ans": "23/2", "kind": "date", "disp": "23/2", "hint": "Datum sägs med ordningstal: den treogtyvende = den 23:e.", "n": 103}, {"cat": "dato", "da": "Fristen er den [[trettende november]].", "ans": "13/11", "kind": "date", "disp": "13/11", "hint": "Datum sägs med ordningstal: den treogtyvende = den 23:e.", "n": 104}, {"cat": "dato", "da": "Mødet er den [[syvogtyvende marts]].", "ans": "27/3", "kind": "date", "disp": "27/3", "hint": "Datum sägs med ordningstal: den treogtyvende = den 23:e.", "n": 105}, {"cat": "antal", "da": "Bogen har [[fire hundrede og seksogtredive]] sider.", "ans": "436", "kind": "digits", "disp": "436 sidor", "hint": "Ental före tiotal: syvogtres = 7 + 60.", "n": 106}, {"cat": "antal", "da": "Min mormor bliver [[seksogfirs]] år.", "ans": "86", "kind": "digits", "disp": "86 år", "hint": "Ental före tiotal: syvogtres = 7 + 60.", "n": 107}, {"cat": "antal", "da": "Der kom [[to hundrede og fireogtres]] gæster til festen.", "ans": "264", "kind": "digits", "disp": "264", "hint": "Ental före tiotal: syvogtres = 7 + 60.", "n": 108}, {"cat": "antal", "da": "Valgdeltagelsen var [[fireogtyve]] procent.", "ans": "24", "kind": "digits", "disp": "24 %", "hint": "Ental före tiotal: syvogtres = 7 + 60.", "n": 109}, {"cat": "antal", "da": "Der kom [[halvtreds]] gæster til festen.", "ans": "50", "kind": "digits", "disp": "50", "hint": "Ental före tiotal: syvogtres = 7 + 60.", "n": 110}, {"cat": "antal", "da": "Valgdeltagelsen var [[enogfyrre]] procent.", "ans": "41", "kind": "digits", "disp": "41 %", "hint": "Ental före tiotal: syvogtres = 7 + 60.", "n": 111}, {"cat": "antal", "da": "Der er [[tre hundrede og syvoghalvfjerds]] kilometer til sommerhuset.", "ans": "377", "kind": "digits", "disp": "377 km", "hint": "Ental före tiotal: syvogtres = 7 + 60.", "n": 112}, {"cat": "antal", "da": "Der er [[syvogfirs]] studerende på kurset.", "ans": "87", "kind": "digits", "disp": "87", "hint": "Ental före tiotal: syvogtres = 7 + 60.", "n": 113}, {"cat": "antal", "da": "Partiet fik [[otteogfirs]] procent af stemmerne.", "ans": "88", "kind": "digits", "disp": "88 %", "hint": "Ental före tiotal: syvogtres = 7 + 60.", "n": 114}, {"cat": "antal", "da": "Min mormor bliver [[otteoghalvfjerds]] år.", "ans": "78", "kind": "digits", "disp": "78 år", "hint": "Ental före tiotal: syvogtres = 7 + 60.", "n": 115}, {"cat": "antal", "da": "Vi har ventet i [[seksogtredive]] minutter.", "ans": "36", "kind": "digits", "disp": "36 min", "hint": "Ental före tiotal: syvogtres = 7 + 60.", "n": 116}, {"cat": "antal", "da": "Partiet fik [[seksoghalvfjerds]] procent af stemmerne.", "ans": "76", "kind": "digits", "disp": "76 %", "hint": "Ental före tiotal: syvogtres = 7 + 60.", "n": 117}, {"cat": "antal", "da": "Der er [[treoghalvfems]] kilometer til sommerhuset.", "ans": "93", "kind": "digits", "disp": "93 km", "hint": "Ental före tiotal: syvogtres = 7 + 60.", "n": 118}, {"cat": "antal", "da": "Bogen har [[syvoghalvfjerds]] sider.", "ans": "77", "kind": "digits", "disp": "77 sidor", "hint": "Ental före tiotal: syvogtres = 7 + 60.", "n": 119}, {"cat": "antal", "da": "Vi har ventet i [[enoghalvfjerds]] minutter.", "ans": "71", "kind": "digits", "disp": "71 min", "hint": "Ental före tiotal: syvogtres = 7 + 60.", "n": 120}, {"cat": "antal", "da": "Bogen har [[halvtreds]] sider.", "ans": "50", "kind": "digits", "disp": "50 sidor", "hint": "Ental före tiotal: syvogtres = 7 + 60.", "n": 121}, {"cat": "antal", "da": "Der er [[hundrede og toogtres]] kilometer til sommerhuset.", "ans": "162", "kind": "digits", "disp": "162 km", "hint": "Ental före tiotal: syvogtres = 7 + 60.", "n": 122}, {"cat": "antal", "da": "Der er [[to hundrede og fireogtres]] kilometer til sommerhuset.", "ans": "264", "kind": "digits", "disp": "264 km", "hint": "Ental före tiotal: syvogtres = 7 + 60.", "n": 123}, {"cat": "antal", "da": "Der er [[tre hundrede og niogfirs]] kilometer til sommerhuset.", "ans": "389", "kind": "digits", "disp": "389 km", "hint": "Ental före tiotal: syvogtres = 7 + 60.", "n": 124}, {"cat": "antal", "da": "Der kom [[seksogtredive]] gæster til festen.", "ans": "36", "kind": "digits", "disp": "36", "hint": "Ental före tiotal: syvogtres = 7 + 60.", "n": 125}, {"cat": "antal", "da": "Bogen har [[hundrede og femogtyve]] sider.", "ans": "125", "kind": "digits", "disp": "125 sidor", "hint": "Ental före tiotal: syvogtres = 7 + 60.", "n": 126}, {"cat": "antal", "da": "Bogen har [[otteogfirs]] sider.", "ans": "88", "kind": "digits", "disp": "88 sidor", "hint": "Ental före tiotal: syvogtres = 7 + 60.", "n": 127}, {"cat": "antal", "da": "Valgdeltagelsen var [[enogtres]] procent.", "ans": "61", "kind": "digits", "disp": "61 %", "hint": "Ental före tiotal: syvogtres = 7 + 60.", "n": 128}, {"cat": "antal", "da": "Bogen har [[halvfjerds]] sider.", "ans": "70", "kind": "digits", "disp": "70 sidor", "hint": "Ental före tiotal: syvogtres = 7 + 60.", "n": 129}, {"cat": "antal", "da": "Folketinget har [[hundrede og nioghalvfjerds]] medlemmer.", "ans": "179", "kind": "digits", "disp": "179", "hint": "Hundrede og nioghalvfjerds = 100 + 9 + 70.", "n": 130}];
+const CATN={pris:"Pris",tid:"Klockan",tlf:"Telefonnummer",dato:"Datum och år",antal:"Antal"};
+const PH={price:"t.ex. 49,50",time12:"t.ex. 14:35",time24:"t.ex. 16:57",digits:"",date:"dag.månad"};
+const IM={price:"decimal",time12:"decimal",time24:"decimal",digits:"numeric",date:"decimal"};
+const store={get(k,d){try{const v=localStorage.getItem(__P+k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(__P+k,JSON.stringify(v))}catch(e){}}};
+let stats=store.get("sv_stats",{}), opts=Object.assign({cat:"all",len:20,rate:1},store.get("sv_opts",{}));
+const LENS=[10,20,40], RATES=[1,.85,.7];
+let queue=[],cur=null,state="ask",orig=0,done=0,right=0,missedNow=new Set();
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+const audio=new Audio();audio.preload="auto";
+const src=n=>"a/"+String(n).padStart(3,"0")+".mp3";
+audio.addEventListener("playing",()=>setPlaying(true));
+["pause","ended","error"].forEach(e=>audio.addEventListener(e,()=>setPlaying(false)));
+function setPlaying(on){document.querySelectorAll(".play").forEach(b=>b.classList.toggle("on",on))}
+function play(){if(!cur)return;const s=src(cur.n);if(!audio.src.endsWith(s))audio.src=s;
+  audio.currentTime=0;audio.playbackRate=opts.rate;audio.play().catch(()=>setPlaying(false))}
+function stop(){try{audio.pause()}catch(e){}setPlaying(false)}
+
+// --- rättning ---
+function hm(s){s=s.trim();let m=s.match(/^(\d{1,2})\D+(\d{1,2})$/);if(m)return [+m[1],+m[2]];
+  const d=s.replace(/\D/g,"");if(d.length===3||d.length===4)return [+d.slice(0,-2),+d.slice(-2)];return null}
+function correct(it,v){
+  if(it.kind==="digits")return v.replace(/\D/g,"")===it.ans;
+  if(it.kind==="price"){let s=v.replace(/kr\.?|,-|\s/gi,"");
+    if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s))s=s.replace(/\./g,"");
+    s=s.replace(",",".");const x=parseFloat(s);return !isNaN(x)&&Math.abs(x-parseFloat(it.ans))<.001}
+  if(it.kind==="time12"||it.kind==="time24"){const a=hm(it.ans),b=hm(v);if(!b)return false;
+    if(b[1]!==a[1])return false;return it.kind==="time12"?b[0]%12===a[0]%12:b[0]===a[0]}
+  if(it.kind==="date"){const n=v.match(/\d+/g);const [d,m]=it.ans.split("/");return !!n&&n.length>=2&&+n[0]===+d&&+n[1]===+m}
+  return false}
+
+function pool(){return opts.cat==="all"?DATA:DATA.filter(d=>d.cat===opts.cat)}
+function weight(it){const s=stats[it.n]||[0,0];return 1+s[1]*1.5/(1+s[0]*.5)}
+function startRound(){const p=pool().slice(),out=[];const k=Math.min(opts.len,p.length);
+  while(out.length<k){const tot=p.reduce((a,x)=>a+weight(x),0);let r=Math.random()*tot;
+    for(let i=0;i<p.length;i++){r-=weight(p[i]);if(r<=0){out.push(p.splice(i,1)[0]);break}}}
+  queue=out;orig=out.length;done=0;right=0;missedNow=new Set();next()}
+
+const PLAY=(c="")=>`<button class="play ${c}" type="button" id="playBtn"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span>${c?"Spela":"Igen"}</span></button>`;
+
+function next(){stop();state="ask";updateTop();
+  if(!queue.length){cur=null;renderDone();return}
+  cur=queue.shift();audio.src=src(cur.n);
+  $("stage").innerHTML=`<div class="card">
+    <div class="meta"><b>${CATN[cur.cat]}</b><span>Lyssna och skriv talet</span></div>
+    <div class="center">${PLAY("huge")}
+      <form class="ans" id="f" autocomplete="off"><input id="in" type="text" inputmode="${IM[cur.kind]}" placeholder="${PH[cur.kind]}" aria-label="Ditt svar"><button>OK</button></form>
+      <div class="hint">${cur.kind==="time12"?"Vardagstid: både 2:35 och 14:35 räknas som rätt.":cur.kind==="date"?"Skriv dag och månad, t.ex. 23.10":cur.cat==="tlf"?"Skriv alla åtta siffror.":"&nbsp;"}</div>
+    </div></div>`;
+  $("playBtn").onclick=play;$("f").onsubmit=e=>{e.preventDefault();check()};
+  renderActions();play();}
+
+function check(){if(state!=="ask")return;const v=$("in").value.trim();const ok=v!==""&&correct(cur,v);
+  const s=stats[cur.n]||[0,0];ok?s[0]++:s[1]++;stats[cur.n]=s;store.set("sv_stats",stats);
+  if(ok&&!missedNow.has(cur.n))right++;
+  if(!ok){missedNow.add(cur.n);queue.splice(Math.min(queue.length,3+Math.floor(Math.random()*3)),0,cur)}
+  state=ok?"ok":"no";done++;
+  const sent=esc(cur.da).replace(/\[\[(.+?)\]\]/,"<mark>$1</mark>");
+  $("stage").innerHTML=`<div class="card">
+    <div class="meta"><b>${CATN[cur.cat]}</b><span>${ok?"":"Kommer igen snart"}</span></div>
+    <div class="reveal"><div class="verdict ${ok?"ok":"no"}">${ok?"Rätt!":v?"Inte riktigt":"Svaret"}</div>
+      <div class="answer">${esc(cur.disp)}</div>
+      ${!ok&&v?`<div class="you">Du skrev ${esc(v)}</div>`:""}
+      <div class="sentence">${sent}</div>
+      ${PLAY()}
+      <div class="tip">${esc(cur.hint)}</div></div></div>`;
+  $("playBtn").onclick=play;renderActions();updateTop();if(!ok)play()}
+
+function renderActions(){const a=$("actions");a.hidden=!cur;if(!cur)return;
+  if(state==="ask"){a.innerHTML=`<button class="btn flip" id="bShow">Visa svaret</button><button class="btn go" id="bCheck">Rätta</button>`;
+    $("bShow").onclick=()=>{$("in").value="";check()};$("bCheck").onclick=check}
+  else{a.innerHTML=`<button class="btn flip" id="bAgain">Spela igen</button><button class="btn go" id="bNext">Nästa →</button>`;
+    $("bAgain").onclick=play;$("bNext").onclick=next}}
+
+function renderDone(){$("actions").hidden=true;const pct=orig?Math.round(right/orig*100):0;
+  $("stage").innerHTML=`<div class="card center done" style="justify-content:center"><div class="verdict">Rundan klar!</div>
+    <div class="score">${pct} %</div><p class="hint">rätt på första försöket (${right} av ${orig}).</p>
+    <button class="btn go" id="again" style="padding-inline:28px">Ny runda</button></div>`;$("again").onclick=startRound}
+
+function updateTop(){$("count").textContent=cur?`${Math.min(done+(state==="ask"?1:0),orig+missedNow.size)} / ${orig}`:"";
+  $("barK").style.width=(orig?right/orig*100:0)+"%";$("barM").style.width=(orig?missedNow.size/orig*100:0)+"%";
+  let r=0,w=0;for(const s of Object.values(stats)){r+=s[0];w+=s[1]}
+  $("learned").textContent=r+w?`Totalt ${r+w} svar, ${Math.round(r/(r+w)*100)} % rätt`:"Inga svar än"}
+function sync(){document.querySelectorAll(".cats button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===opts.cat));
+  $("len").textContent=`Runda: ${opts.len}`;$("speed").textContent="Tempo "+(opts.rate===1?"1":String(opts.rate).replace(".",","))+"×"}
+document.querySelectorAll(".cats button").forEach(b=>b.onclick=()=>{opts.cat=b.dataset.c;sync();store.set("sv_opts",opts);startRound()});
+$("len").onclick=()=>{opts.len=LENS[(LENS.indexOf(opts.len)+1)%LENS.length];sync();store.set("sv_opts",opts);startRound()};
+$("speed").onclick=()=>{opts.rate=RATES[(RATES.indexOf(opts.rate)+1)%RATES.length]||1;audio.playbackRate=opts.rate;sync();store.set("sv_opts",opts)};
+$("reset").onclick=e=>{const b=e.target;if(b.dataset.armed){stats={};store.set("sv_stats",stats);delete b.dataset.armed;b.textContent="Nollställ framsteg";startRound()}
+  else{b.dataset.armed="1";b.textContent="Tryck igen för att nollställa";setTimeout(()=>{delete b.dataset.armed;b.textContent="Nollställ framsteg"},3000)}};
+document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;if(e.target.tagName==="BUTTON"&&e.key==="Enter")return;
+  if(e.key==="Enter"&&state!=="ask"&&cur){e.preventDefault();next()} else if((e.key==="p"||e.key==="P")&&cur)play()});
+sync();startRound();
+</script>
+
+</body>
+</html>
