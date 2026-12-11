@@ -72,6 +72,9 @@ table.cj thead th{background:#f1f3f5}table.cj tbody th{font-weight:500;color:#3d
 .cmtb{border:0;background:none;color:var(--acc);font:inherit;font-size:14px;cursor:pointer;padding:0;text-decoration:underline}
 .cmtx{display:block;margin-top:6px;min-height:70px;font-size:15px}
 .cmtx[hidden]{display:none}
+#tpick{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 16px;padding:12px;background:#f4f6f8;border-radius:6px}
+#tpick label{display:flex;flex-direction:column;flex:1;min-width:150px;font-size:14px;font-weight:600}
+#tpick select{margin-top:4px;font:inherit;font-weight:400;padding:6px}
 @media (max-width:600px){
  body{font-size:16px}
  main{margin:12px auto 40px;padding:0 8px}
@@ -629,7 +632,7 @@ pages=function(){
  const P=_pages();
  P.unshift({id:"tstart",qs:[()=>({type:"info",text:"<h2 style='margin-top:0'>"+"Vielen Dank, dass Sie unsere Umfrage testen"+"</h2><p>"+
   "Dies ist ein <b>Prototyp einer Umfrage</b>, die das Forschungsprojekt EQUILIBRIUM durchführen wird. Erwachsene in mehreren Ländern werden sie beantworten. Wir wählen sie nach <b>Region</b> aus, und die meisten Fragen betreffen, wie sie die <b>Qualität der öffentlichen Leistungen in ihrer Region</b> sehen, etwa Schulen, Polizei und Behörden."+"</p><p>"+
-  "In diesem Test wurde Ihnen zufällig die Version für eine befragte Person zugewiesen, die hier lebt:"+" <b>{REGION}, {COUNTRY}</b>. "+"Bitte antworten Sie so, als ginge es in den Fragen um Ihre eigene Region, in der Sie derzeit leben."+"</p><p>"+
+  "In diesem Test sehen Sie die Version für eine befragte Person, die hier lebt:"+" <b>{REGION}, {COUNTRY}</b>. "+"Diese Region wurde zufällig ausgewählt. Unten können Sie ein anderes Land oder eine andere Region wählen, zum Beispiel Ihre eigene."+" "+"Bitte antworten Sie so, als ginge es in den Fragen um Ihre eigene Region, in der Sie derzeit leben."+"</p><div id='tpick'></div><p>"+
   "<b>Kommentare:</b> Unter jeder Frage gibt es einen Link <b>Kommentar hinzufügen</b>. Nutzen Sie ihn für jede Rückmeldung zu dieser Frage: etwas Unklares, eine fehlende Antwortmöglichkeit, eine Formulierung, die geändert werden sollte, oder anderes. Jede Rückmeldung ist willkommen."+"</p><p>"+
   "Ihre Kommentare und die Zeit, die Sie auf jeder Seite verbringen, werden <b>automatisch an uns gesendet</b>. Am Ende können Sie uns, wenn Sie möchten, Ihren Namen nennen, damit wir wissen, wer welchen Kommentar geschrieben hat."+" "+
   (TCFG.contact?"Gerne können Sie Ihre Gedanken auch per E-Mail an eine oder einen von uns schicken:"+" "+tMail():"")+"</p><p class='small'>"+
@@ -666,13 +669,26 @@ bind=function(qs){
 };
 
 const _render=render;
-render=function(){_render();if(FLOW[cur]&&FLOW[cur].id==="tstart")document.getElementById("next").textContent="Test starten";};
+render=function(){_render();if(FLOW[cur]&&FLOW[cur].id==="tstart"){document.getElementById("next").textContent="Test starten";tPick();}};
+
+// ---------- tester may choose country and region on the start page
+function tPick(){
+ const box=document.getElementById("tpick");if(!box)return;
+ const cs=TCFG.countries||Object.keys(C),cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+ const o=(v,t,sel)=>"<option value='"+esc(v)+"'"+(sel?" selected":"")+">"+esc(t)+"</option>";
+ box.innerHTML="<label>"+"Land"+"<select id='t_c'>"+cs.map(c=>o(c,cap(C[c].name),c===S.country)).join("")+"</select></label>"+
+  "<label>"+"Region"+"<select id='t_r'>"+C[S.country].regions.map(r=>o(r,r,r===S.region)).join("")+"</select></label>";
+ const go=(c,r)=>start({country:c,region:r,assign:S.assign,picked:true});
+ document.getElementById("t_c").onchange=e=>go(e.target.value,C[e.target.value].regions[0]);
+ document.getElementById("t_r").onchange=e=>go(S.country,e.target.value);
+}
 
 // ---------- random country and region, new session
 const _start=start;
 start=function(keep){
  if(!keep){const cs=TCFG.countries||Object.keys(C);const c=cs[Math.floor(Math.random()*cs.length)];keep={country:c,region:C[c].regions[Math.floor(Math.random()*C[c].regions.length)]};}
  _start(keep);
+ if(keep.picked)S.assign.picked=1; // tester chose country or region on the start page (stored in the assign column)
  S.session=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2));S.cm={};S.ct={};S.startedUtc=new Date().toISOString();
 };
 

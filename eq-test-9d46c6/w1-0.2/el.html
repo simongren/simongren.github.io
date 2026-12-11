@@ -72,6 +72,9 @@ table.cj thead th{background:#f1f3f5}table.cj tbody th{font-weight:500;color:#3d
 .cmtb{border:0;background:none;color:var(--acc);font:inherit;font-size:14px;cursor:pointer;padding:0;text-decoration:underline}
 .cmtx{display:block;margin-top:6px;min-height:70px;font-size:15px}
 .cmtx[hidden]{display:none}
+#tpick{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 16px;padding:12px;background:#f4f6f8;border-radius:6px}
+#tpick label{display:flex;flex-direction:column;flex:1;min-width:150px;font-size:14px;font-weight:600}
+#tpick select{margin-top:4px;font:inherit;font-weight:400;padding:6px}
 @media (max-width:600px){
  body{font-size:16px}
  main{margin:12px auto 40px;padding:0 8px}
@@ -629,7 +632,7 @@ pages=function(){
  const P=_pages();
  P.unshift({id:"tstart",qs:[()=>({type:"info",text:"<h2 style='margin-top:0'>"+"Ευχαριστούμε που δοκιμάζετε την έρευνά μας"+"</h2><p>"+
   "Αυτό είναι ένα <b>πρωτότυπο έρευνας</b> που θα διεξαγάγει το ερευνητικό έργο EQUILIBRIUM. Θα την απαντήσουν ενήλικες σε διάφορες χώρες. Τους επιλέγουμε με βάση την <b>περιφέρεια</b>, και οι περισσότερες ερωτήσεις αφορούν το πώς βλέπουν την <b>ποιότητα των δημόσιων υπηρεσιών στην περιφέρειά τους</b>, όπως τα σχολεία, την αστυνομία και τα γραφεία του Δημοσίου."+"</p><p>"+
-  "Σε αυτό το τεστ σας έχει ανατεθεί τυχαία η εκδοχή για έναν ερωτώμενο που ζει εδώ:"+" <b>{REGION}, {COUNTRY}</b>. "+"Απαντήστε ακριβώς σαν οι ερωτήσεις να αφορούσαν τη δική σας περιφέρεια, αυτή στην οποία ζείτε σήμερα."+"</p><p>"+
+  "Σε αυτό το τεστ βλέπετε την έκδοση για έναν ερωτώμενο που ζει στην περιοχή:"+" <b>{REGION}, {COUNTRY}</b>. "+"Η περιφέρεια επιλέχθηκε τυχαία. Παρακάτω μπορείτε να επιλέξετε άλλη χώρα ή περιφέρεια, για παράδειγμα τη δική σας."+" "+"Απαντήστε ακριβώς σαν οι ερωτήσεις να αφορούσαν τη δική σας περιφέρεια, αυτή στην οποία ζείτε σήμερα."+"</p><div id='tpick'></div><p>"+
   "<b>Σχόλια:</b> κάτω από κάθε ερώτηση υπάρχει ο σύνδεσμος <b>Προσθήκη σχολίου</b>. Χρησιμοποιήστε τον για οποιοδήποτε σχόλιο για την ερώτηση: κάτι ασαφές, μια επιλογή απάντησης που λείπει, μια διατύπωση που πρέπει να αλλάξει, οτιδήποτε. Κάθε σχόλιο είναι ευπρόσδεκτο."+"</p><p>"+
   "Τα σχόλιά σας και ο χρόνος που περνάτε σε κάθε σελίδα <b>μας αποστέλλονται αυτόματα</b>. Στο τέλος μπορείτε, αν θέλετε, να μας πείτε το όνομά σας, ώστε να ξέρουμε ποιος έγραψε ποιο σχόλιο."+" "+
   (TCFG.contact?"Μπορείτε επίσης να στείλετε τις σκέψεις σας με email σε οποιονδήποτε από εμάς:"+" "+tMail():"")+"</p><p class='small'>"+
@@ -666,13 +669,26 @@ bind=function(qs){
 };
 
 const _render=render;
-render=function(){_render();if(FLOW[cur]&&FLOW[cur].id==="tstart")document.getElementById("next").textContent="Έναρξη του τεστ";};
+render=function(){_render();if(FLOW[cur]&&FLOW[cur].id==="tstart"){document.getElementById("next").textContent="Έναρξη του τεστ";tPick();}};
+
+// ---------- tester may choose country and region on the start page
+function tPick(){
+ const box=document.getElementById("tpick");if(!box)return;
+ const cs=TCFG.countries||Object.keys(C),cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+ const o=(v,t,sel)=>"<option value='"+esc(v)+"'"+(sel?" selected":"")+">"+esc(t)+"</option>";
+ box.innerHTML="<label>"+"Χώρα"+"<select id='t_c'>"+cs.map(c=>o(c,cap(C[c].name),c===S.country)).join("")+"</select></label>"+
+  "<label>"+"Περιφέρεια"+"<select id='t_r'>"+C[S.country].regions.map(r=>o(r,r,r===S.region)).join("")+"</select></label>";
+ const go=(c,r)=>start({country:c,region:r,assign:S.assign,picked:true});
+ document.getElementById("t_c").onchange=e=>go(e.target.value,C[e.target.value].regions[0]);
+ document.getElementById("t_r").onchange=e=>go(S.country,e.target.value);
+}
 
 // ---------- random country and region, new session
 const _start=start;
 start=function(keep){
  if(!keep){const cs=TCFG.countries||Object.keys(C);const c=cs[Math.floor(Math.random()*cs.length)];keep={country:c,region:C[c].regions[Math.floor(Math.random()*C[c].regions.length)]};}
  _start(keep);
+ if(keep.picked)S.assign.picked=1; // tester chose country or region on the start page (stored in the assign column)
  S.session=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2));S.cm={};S.ct={};S.startedUtc=new Date().toISOString();
 };
 
