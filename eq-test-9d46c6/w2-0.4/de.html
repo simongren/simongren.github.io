@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<script>window.EQ_TESTER={"version": "w2-0.4", "wave": 2, "lang": "de", "source_sha": "2f538f908ac2", "built": "2026-12-11 build e0abe07b67", "ctx": {}, "endpoint": "https://script.google.com/macros/s/AKfycbybCYDkqtVxEVjVacCy5_SNt0cugjxeIiZ9pfDJjU4DblmQeufbC8Aq0lSxTF1FGB0i/exec", "contact": "jan.vogler@ps.au.dk", "contact_cc": ["simon.gren@ps.au.dk", "tntounias@pm.me"], "minutes": "15 to 20", "countries": ["DE", "DK", "IT", "PL", "SE"]};</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test version · EQUILIBRIUM wave two: survey prototype</title>
+<style>
+:root{--bg:#f6f6f3;--card:#fff;--ink:#1f2933;--mute:#66707a;--line:#dfe2e6;--acc:#2f5f8f;--acc2:#e8eff7;--ph:#fff1c7;--note:#7a5a00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.banner{background:#33404d;color:#fff;font-size:13px;padding:6px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.banner button{background:#fff;color:#33404d;border:0;border-radius:4px;padding:3px 10px;font:inherit;cursor:pointer}
+.bar{height:5px;background:var(--line)}.bar>div{height:100%;background:var(--acc);transition:width .2s}
+main{max-width:760px;margin:22px auto 60px;padding:0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:26px 28px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.q{margin:0 0 26px}.q:last-child{margin-bottom:6px}
+.qt{font-weight:600;margin:0 0 4px}.qs{color:var(--mute);font-size:15px;margin:0 0 10px}
+.intro{margin:0 0 18px}
+.code{display:inline-block;font:600 11px/1.6 ui-monospace,Consolas,monospace;color:#fff;background:#8a96a3;border-radius:3px;padding:0 5px;margin-right:6px;vertical-align:2px}
+.note{font-size:13px;color:var(--note);background:#fbf6e6;border-left:3px solid #e0c46c;padding:6px 10px;margin:8px 0 0}
+.hidecodes .code,.hidecodes .note{display:none}
+.ph{background:var(--ph);border-radius:3px;padding:0 3px;font-size:.95em}
+label.opt{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:7px;margin:6px 0;cursor:pointer;background:#fff}
+label.opt:hover{border-color:#b9c3cd}label.opt input{margin-top:5px}
+label.opt.on{border-color:var(--acc);background:var(--acc2)}
+.opt input[type=text]{margin-left:6px;padding:3px 6px;border:1px solid var(--line);border-radius:4px;font:inherit;font-size:15px}
+.scale{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 2px}
+.scale button,.btn2{min-width:42px;padding:8px 0;border:1px solid var(--line);background:#fff;border-radius:6px;font:inherit;cursor:pointer}
+.scale button.on,.btn2.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.scale .dk{min-width:auto;padding:8px 12px;margin-left:8px}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);max-width:520px}
+.row{padding:10px 0;border-top:1px solid var(--line)}.row:first-of-type{border-top:0}
+.rowt{font-size:16px;margin-bottom:4px}
+input.num,input.txt,textarea,select{font:inherit;padding:7px 9px;border:1px solid #c7ced6;border-radius:6px}
+input.num{width:170px}textarea{width:100%;min-height:90px}input.txt{width:100%;max-width:420px}
+.unit{color:var(--mute);margin-left:8px}
+.bench{background:#eef4f9;border:1px solid #cfdeeb;border-radius:8px;padding:10px 14px;margin:0 0 16px}
+table.cj{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:16px}
+table.cj th,table.cj td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+table.cj thead th{background:#f1f3f5}table.cj tbody th{font-weight:500;color:#3d4852;width:34%}
+.cjbtns{display:flex;gap:12px}.cjbtns .btn2{flex:1;padding:12px}
+.nav{display:flex;justify-content:space-between;margin-top:18px}
+.nav button{font:inherit;padding:10px 22px;border-radius:7px;cursor:pointer;border:1px solid var(--acc)}
+#next{background:var(--acc);color:#fff}#back{background:#fff;color:var(--acc)}
+#back:disabled{opacity:.35;cursor:default}
+.err{color:#b42318;font-size:15px;margin-top:10px}
+.lock{font-size:13px;color:var(--mute);margin-top:10px}
+.small{font-size:13px;color:var(--mute)}
+/* review panel */
+#panel{position:fixed;top:0;right:0;width:360px;max-width:100%;height:100%;background:#fff;border-left:1px solid var(--line);box-shadow:-4px 0 18px rgba(0,0,0,.08);padding:16px 18px;overflow:auto;font-size:14px;display:none;z-index:9}
+#panel.open{display:block}#panel h2{font-size:16px;margin:0 0 10px}#panel h3{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:16px 0 6px}
+#panel label{display:block;margin:6px 0}#panel select{width:100%;font-size:14px;padding:5px}
+#panel button{font:inherit;padding:6px 12px;margin:4px 4px 0 0;border:1px solid var(--line);border-radius:5px;background:#f6f7f8;cursor:pointer}
+#panel code{font-size:12px}
+.sum td{padding:2px 8px 2px 0;font-size:13px}.sum td+td{white-space:nowrap}
+.est{display:inline-block;font:600 11px/1.6 system-ui,sans-serif;color:#2f5f8f;background:#e8eff7;border-radius:3px;padding:0 5px;margin-right:6px;vertical-align:2px}
+.hide{font:11px/1.4 system-ui,sans-serif;border:1px solid #d6b2b2;color:#9b2c2c;background:#fff6f6;border-radius:3px;padding:0 6px;margin-left:4px;cursor:pointer;vertical-align:2px}
+.pagest{font-size:13px;color:#2f5f8f;background:#e8eff7;border-radius:6px;padding:4px 10px;margin:0 0 14px;display:inline-block}
+.hidecodes .est,.hidecodes .hide,.hidecodes .pagest{display:none}
+#hiddenlist div{display:flex;justify-content:space-between;align-items:center;font-size:13px;border-bottom:1px solid var(--line);padding:3px 0}
+#hiddenlist button{padding:1px 8px;margin:0;font-size:12px}
+#cutlist label{display:flex;gap:6px;align-items:flex-start;margin:3px 0}#cutlist .sv{margin-left:auto;white-space:nowrap;color:#2f5f8f}#cutlist h4{margin:10px 0 2px;font-size:12px;color:var(--mute)}
+#panel{width:430px}
+.chart{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:6px 0 14px}.ctitle{font-weight:600;font-size:15px;margin-bottom:8px}
+.cbar{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:14px}.cl{width:38%}.ct{flex:1;background:#f1f3f5;height:18px;border-radius:3px;overflow:hidden}.ct span{display:block;height:100%}.cv{width:44px;text-align:right}
+.msg{font-size:18px;margin:0 0 10px}.blockopen{font-weight:600;color:var(--mute)}
+.closing{font-weight:700;font-size:18px;padding:10px 14px;border-radius:8px}.closing.pos{color:#1d6b40;background:#e8f5ee}.closing.neg{color:#a12a1e;background:#fbeceb}.closing.plc{color:#6b5a1d;background:#fbf4e2}
+.blue .closing.pos{color:#1f4f8a;background:#e8eff7}
+</style>
+<style>
+.tester #pbtn,.tester #panel{display:none!important}
+.tester .ph{background:none;padding:0}
+.cmt{margin:-16px 0 24px}
+.cmtb{border:0;background:none;color:var(--acc);font:inherit;font-size:14px;cursor:pointer;padding:0;text-decoration:underline}
+.cmtx{display:block;margin-top:6px;min-height:70px;font-size:15px}
+.cmtx[hidden]{display:none}
+#tpick{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 16px;padding:12px;background:#f4f6f8;border-radius:6px}
+#tpick label{display:flex;flex-direction:column;flex:1;min-width:150px;font-size:14px;font-weight:600}
+#tpick select{margin-top:4px;font:inherit;font-weight:400;padding:6px}
+@media (max-width:600px){
+ body{font-size:16px}
+ main{margin:12px auto 40px;padding:0 8px}
+ .card{padding:18px 14px}
+ .scale{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+ .scale button{min-width:0;padding:10px 0}
+ .scale .dk{grid-column:1/-1;margin-left:0}
+ table.cj{font-size:14px}table.cj th,table.cj td{padding:7px 6px}
+ .banner{font-size:12px}
+ .nav button{padding:12px 26px}
+}
+</style>
+</head>
+<body>
+<div class="banner"><span>Prototype of the wave-two questionnaire for internal review. No questionnaire has been agreed: content follows the meeting decisions, many wordings are drafts. Not for fielding.</span><button id="pbtn">Review panel</button></div>
+<div class="bar"><div id="prog" style="width:0"></div></div>
+<main><div class="card" id="card"></div>
+<div class="nav"><button id="back">Zurück</button><button id="next">Weiter</button></div></main>
+
+<div id="panel"><h2></h2><p class="small"></p><h3></h3><label><select id="s_country"></select></label><label><select id="s_region"></select></label><h3></h3><label><select id="s_arm"><option value="-3"></option><option value="-2"></option><option value="-1"></option><option value="0"></option><option value="1"></option><option value="2"></option><option value="3"></option></select></label><label><select id="s_narr"><option value="1"></option><option value="0"></option></select></label><label><select id="s_col"><option value="green"></option><option value="blue"></option></select></label><p class="small"></p><label><input type="checkbox" id="s_codes" checked></label><div><button id="b_restart"></button><button id="b_rand"></button></div><h3></h3><div id="esttot" class="small"></div><p class="small"><b></b><b></b><b></b></p><h3></h3><p class="small"></p><div id="cutlist" class="small"></div><h3></h3><div id="hiddenlist" class="small"></div><div><button id="b_unhide"></button></div><h3></h3><div><button id="b_dl"></button></div><h3></h3><p class="small"><b></b></p><h3></h3><p class="small"><code></code></p></div>
+
+<script>
+"use strict";
+const C={
+DE:{name:"Deutschland",adj:"Deutsche",regions:["Berlin","Hamburg","Brandenburg","Oberbayern","Köln"],muni:"Gemeinde",regGov:"die Landesregierung",
+ gov:"staatliche Schulen",ind:[["Schulen in freier Trägerschaft"]],
+ c1:["Staatliche öffentliche Schule","Schule in freier Trägerschaft"],doc:"einen Personalausweis",
+ minor:"z. B. friesisch, sorbisch, Sinti und Roma, jüdisch",
+ es:{rel:"War der Anteil der Jugendlichen, die die Schule ohne ersten Schulabschluss verließen, in {REGION} höher oder niedriger als in Deutschland insgesamt?",num:"Wie viele von 1.000 Jugendlichen im entsprechenden Schulabgangsalter in {REGION} verließen ungefähr die Schule ohne ersten Schulabschluss?",unit:"pro 1.000 Jugendliche",max:1000,bench:"Jugendliche dieses Alters verließen die Schule ohne ersten Schulabschluss"}},
+DK:{name:"Dänemark",adj:"Dänische",regions:["Byen København","Østjylland","Nordjylland","Fyn","Sydjylland"],muni:"Gemeinde (kommune)",regGov:"der Regionalrat (regionsråd)",
+ gov:"kommunale öffentliche Schulen (folkeskoler)",ind:[["unabhängige Schulen (frie grundskoler, friskoler oder privatskoler)"]],
+ c1:["Kommunale öffentliche Schule (folkeskole)","Freie Schule (fri grundskole)"],doc:"einen Reisepass",
+ minor:"z. B. färöisch, grönländisch, Roma, jüdisch",
+ es:{rel:"War der Anteil der Schülerinnen und Schüler, die am Ende der 9. Klasse in Dänisch und Mathematik mindestens die Note 2 erreichten, in {REGION} höher oder niedriger als in Dänemark insgesamt?",num:"Wie viele von 1.000 Schülerinnen und Schülern der 9. Klasse in {REGION} erreichten ungefähr mindestens die Note 2 in beiden Fächern?",unit:"pro 1.000 Schüler",max:1000,bench:"Schülerinnen und Schüler erreichten am Ende der Sekundarstufe I ein vergleichbares Mindestniveau"}},
+IT:{name:"Italien",adj:"Italienische",regions:["Lombardia","Lazio","Campania","Sicilia","Emilia-Romagna"],muni:"Gemeinde (comune)",regGov:"die Regionalregierung (Regione)",
+ gov:"staatliche Schulen (scuole statali)",ind:[["staatlich anerkannte Privatschulen (scuole paritarie private)"]],
+ c1:["Staatliche Schule (scuola statale)","Staatlich anerkannte Privatschule (scuola paritaria privata)"],doc:"einen Personalausweis",
+ minor:"z. B. sardisch, ladinisch, südtirolerisch, Arbëreshë, Roma, jüdisch",
+ es:{rel:"War das Ergebnis der 8. Klasse in {REGION}, gemittelt über die Anteile mit ausreichendem Niveau in Italienisch und in Mathematik, höher oder niedriger als in Italien insgesamt?",num:"Wie viele von 1.000 getesteten Schülerinnen und Schülern erreichten ungefähr ein ausreichendes Niveau, gemittelt über Italienisch und Mathematik?",unit:"pro 1.000 getestete Schüler",max:1000,bench:"Schülerinnen und Schüler erreichten in einer vergleichbaren Stufe ein ausreichendes Niveau"}},
+PL:{name:"Polen",adj:"Polnische",regions:["Warszawski stołeczny","Małopolskie","Śląskie","Pomorskie","Lubelskie"],muni:"Gemeinde (gmina)",regGov:"die Woiwodschaftsregierung",
+ gov:"öffentliche Schulen (szkoły publiczne)",ind:[["nicht öffentliche Schulen (szkoły niepubliczne, privat oder gemeinnützig)"]],
+ c1:["Schule der Gemeinde","Schule einer unabhängigen gemeinnützigen Organisation"],doc:"einen Personalausweis",
+ minor:"z. B. schlesisch, kaschubisch, lemkisch, Roma, jüdisch",
+ es:{rel:"War das durchschnittliche Ergebnis der Prüfungen der 8. Klasse in Polnisch und Mathematik in {REGION} höher oder niedriger als in Polen insgesamt?",num:"Wie viel Prozent der erreichbaren Punkte erzielten die Schülerinnen und Schüler ungefähr, gemittelt über Polnisch und Mathematik?",unit:"% der erreichbaren Punkte",max:100,bench:"(durchschnittlicher Anteil der erreichbaren Punkte in vergleichbaren nationalen Prüfungen)"}},
+SE:{name:"Schweden",adj:"Schwedische",regions:["Stockholm","Västsverige","Sydsverige","Östra Mellansverige","Övre Norrland"],muni:"Gemeinde (kommun)",regGov:"der Regionalrat (region)",
+ gov:"kommunale Schulen (kommunala skolor)",ind:[["unabhängige Schulen (fristående skolor, friskolor)"]],
+ c1:["Kommunale Schule (kommunal skola)","Freie Schule (fristående skola)"],doc:"einen Personalausweis",
+ minor:"z. B. samisch, finnlandschwedisch, Roma, jüdisch",
+ es:{rel:"War der Anteil der Schülerinnen und Schüler, die nach der 9. Klasse für ein berufliches Programm der Sekundarstufe II zugangsberechtigt waren, in {REGION} höher oder niedriger als in Schweden insgesamt?",num:"Wie viele von 1.000 Schülerinnen und Schülern, die in {REGION} die 9. Klasse abschlossen, waren ungefähr zugangsberechtigt?",unit:"pro 1.000 Schüler",max:1000,bench:"Schülerinnen und Schüler erreichten am Ende der Sekundarstufe I ein vergleichbares Mindestniveau"}},
+US:{name:"the United States",adj:"American",regions:["California","Texas","New York","Ohio","Georgia"],muni:"city, town or county",regGov:"the state government",
+ gov:"traditional public schools run by the district",ind:[["charter schools"],["private schools"]],
+ c1:["District-run public school","Charter school"],doc:"driver's license or state identification card (including REAL ID versions)",
+ es:{rel:"was the share of the adjusted starting cohort of public high-school pupils graduating within four years in {REGION} higher or lower than in the United States as a whole?",num:"Out of every 1,000 pupils in that adjusted starting cohort, about how many graduated within four years?",unit:"pro 1.000 Schüler",max:1000,bench:"pupils completed upper-secondary school on time"}}
+};
+const ORDERS=[["edu","adm","saf"],["edu","saf","adm"],["adm","edu","saf"],["adm","saf","edu"],["saf","edu","adm"],["saf","adm","edu"]];
+const DOM={edu:"Öffentliche Bildung",adm:"Öffentliche Verwaltung",saf:"Öffentliche Sicherheit"};
+
+let S;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+function newState(keep){
+ const country=keep?.country||"DK";
+ return {country,region:keep?.region||C[country].regions[0],
+  assign:{arm:keep?.assign?.arm??pick(["-3","-2","-1","0","1","2","3"]),narr:keep?.assign?.narr??"1",col:keep?.assign?.col??"green",
+   qdk:"1",fair:"A",rel:"bin",exp:shuffle([0,1,2,3,4]),
+   fam:shuffle(["C1","C2","C3"]),attrOrder:{C1:shuffle([0,1,2,3]),C2:shuffle([0,1,2,3]),C3:shuffle([0,1,2,3])},cj:{}},
+  ans:{},hist:[],t:{},start:Date.now(),done:false};
+}
+const L=()=>C[S.country];
+function fill(s){return s.replace(/\{REGION\}/g,S.region).replace(/\{COUNTRY\}/g,L().name).replace(/\[([^\]]+)\]/g,'<span class="ph">[$1]</span>');}
+const A=id=>S.ans[id];
+const DKO="Weiß nicht",PNA="Keine Angabe";
+let HIDDEN=new Set();try{HIDDEN=new Set(JSON.parse(localStorage.getItem("eq_w2_hidden")||"[]"));}catch(e){}
+const saveHidden=()=>{try{localStorage.setItem("eq_w2_hidden",JSON.stringify([...HIDDEN]));}catch(e){}};
+const WPS=230/60;
+const words=t=>String(t||"").replace(/<[^>]+>/g," ").replace(/\{REGION\}/g,"region").split(/\s+/).filter(Boolean).length;
+const ANSWER={chart:8,single:3,multi:6,scale:3,number:10,text:6,textarea:25,info:0,bench:0,conjoint:12,end:0};
+function estSec(q){
+ let w=words(q.text)+words(q.sub)+words(q.title)+words(q.close)+(q.bars||[]).reduce((n,b)=>n+words(b[0])+1,0);
+ (q.opts||[]).forEach(o=>w+=words(optT(o)));(q.rows||[]).forEach(r=>w+=words(r));
+ let a=ANSWER[q.type]??3;
+ if(q.type==="grid")a=3*q.rows.length;
+ if(q.type==="grid7")a=4*q.rows.length;
+ if(q.type==="multi")a=4+0.5*(q.opts||[]).length;
+ if(q.type==="conjoint"){const c=CJ[q.fam];w=words(c.intro())+c.attrs().reduce((n,a)=>n+words(a[0])+2*words(a[1][0]==="__pkg"?PKG[0].join(" "):a[1][0]),0);if(q.task===2)w=Math.round(w*0.6);}
+ return Math.round(w/WPS+a);
+}
+const nOpt=q=>(q.opts||[]).length;
+function gfsPts(q){switch(q.type){
+ case"single":{const n=nOpt(q);return n<=2?1:n<=5?2:3;}
+ case"scale":return 3;
+ case"multi":return nOpt(q)>=8?7:4;
+ case"grid":case"grid7":return 3*q.rows.length;
+ case"number":case"text":return 1;
+ case"textarea":return 6;
+ case"info":case"bench":return 2+Math.max(0,Math.ceil(words(q.text)/12)-3);
+ case"chart":return 4+Math.max(0,Math.ceil((words(q.text)+words(q.close))/12)-3);
+ case"conjoint":return 2+CJ[q.fam].attrs().length;}
+ return 0;}
+const cjWords=q=>{const c=CJ[q.fam];return words(c.intro())+c.attrs().reduce((n,a)=>n+words(a[0])+2*words(a[1][0]==="__pkg"?PKG[0].join(" "):a[1][0]),0);};
+function pewPts(q){switch(q.type){
+ case"single":case"scale":case"number":case"text":return 1;
+ case"multi":return 2;
+ case"grid":case"grid7":return 0.67*q.rows.length;
+ case"textarea":return 5;
+ case"info":case"bench":return words(q.text)/50;
+ case"chart":return 1+(words(q.text)+words(q.close))/50;
+ case"conjoint":return 1+(q.task===2?0:cjWords(q)/50);}
+ return 0;}
+const METHODS={rule:{lab:"Rule of thumb",f:estSec},gfs:{lab:"GfS+",f:q=>gfsPts(q)*5},pew:{lab:"Pew points",f:q=>pewPts(q)*900/85}};
+const fmtS=s=>{s=Math.round(s);return s<60?s+" s":(s/60).toFixed(1)+" min";};
+const qsOf=p=>p.qs.map(q=>typeof q==="function"?q():q);
+let CUTON=new Set();try{CUTON=new Set(JSON.parse(localStorage.getItem("eq_w2_cuts")||"[]"));}catch(e){}
+const saveCuts=()=>{try{localStorage.setItem("eq_w2_cuts",JSON.stringify([...CUTON]));}catch(e){}};
+const cutIds=on=>{const s=new Set();CUTS.filter(c=>on.has(c.k)).forEach(c=>(typeof c.ids==="function"?c.ids():c.ids).forEach(i=>s.add(i)));return s;};
+let CUTIDS=new Set();
+const isHid=id=>HIDDEN.has(id)||CUTIDS.has(id);
+const qVis=q=>q.id?!isHid(q.id):(q.for?!isHid(q.for):true);
+function idsVisible(p){const qs=qsOf(p),ids=qs.filter(q=>q.id);return !ids.length||ids.some(q=>!isHid(q.id))||(p.keepText&&qs.some(q=>!q.id&&!q.for));}
+const pageVisible=p=>(!p.show||p.show())&&idsVisible(p);
+const pageSum=(p,f)=>qsOf(p).filter(qVis).reduce((n,q)=>n+f(q),0);
+const pageEst=p=>pageSum(p,estSec);
+
+const QUAL=(id,code,text,note)=>({id,code,type:"scale",text,lo:"Äußerst schlecht",hi:"Äußerst gut",dk:()=>S.assign.qdk==="1",note});
+function fairItem(id,code,dom){
+ const subj={edu:["behandeln staatliche Grund- und weiterführende Schulen in {REGION} insgesamt Kinder aus unterschiedlichen familiären Verhältnissen","behandeln staatliche Schulen alle Kinder gleich, unabhängig vom Einkommen oder Hintergrund ihrer Familie"],
+  adm:["behandeln die Behörden in {REGION} insgesamt Menschen mit unterschiedlichem Hintergrund","behandeln die Behörden alle Menschen gleich, unabhängig von Einkommen oder Hintergrund"],
+  saf:["behandelt die Polizei in {REGION} insgesamt Menschen mit unterschiedlichem Hintergrund","behandelt die Polizei alle Menschen gleich, unabhängig von Einkommen oder Hintergrund"]}[dom];
+ if(S.assign.fair==="A")return {id,code:code+" · path A",type:"single",text:"Wie gerecht oder ungerecht "+subj[0]+"?",opts:["Sehr ungerecht","Eher ungerecht","Weder gerecht noch ungerecht","Eher gerecht","Sehr gerecht",DKO],note:""};
+ return {id,code:code+" · path B",type:"single",text:"Wie sehr stimmen Sie der folgenden Aussage zu oder nicht zu? „In {REGION} "+subj[1]+".”",opts:["Stimme überhaupt nicht zu","Stimme eher nicht zu","Teils, teils","Stimme eher zu","Stimme voll zu",DKO],note:""};
+}
+const unfair=id=>["Sehr ungerecht","Eher ungerecht","Stimme überhaupt nicht zu","Stimme eher nicht zu"].includes(A(id));
+function groups(kids){
+ return kids?["Kinder aus Familien mit niedrigem Einkommen","Kinder aus Familien mit hohem Einkommen","Mädchen","Jungen","LGBTQ-Kinder und -Jugendliche","Kinder mit bestimmter ethnischer oder kultureller Herkunft","Kinder bestimmter Religionen","Kinder mit Einwanderungsgeschichte in der Familie","Kinder mit Behinderungen",{t:"Eine andere Gruppe",text:true},{t:DKO,x:1}]
+ :["Menschen mit niedrigem Einkommen","Menschen mit hohem Einkommen","Frauen","Männer","LGBTQ-Personen","Menschen mit bestimmter ethnischer oder kultureller Herkunft","Menschen bestimmter Religionen","Eingewanderte oder im Ausland geborene Menschen","Menschen mit Behinderungen",{t:"Eine andere Gruppe",text:true},{t:DKO,x:1}];
+}
+const LGBTQ_NOTE="";
+function relItem(id,code,text,share){
+ const bin=S.assign.rel==="bin";
+ const o=share?(bin?["Ein größerer Anteil","Ein kleinerer Anteil"]:["Ein viel größerer Anteil","Ein etwas größerer Anteil","Ein etwas kleinerer Anteil","Ein viel kleinerer Anteil"])
+  :(bin?["Höher","Niedriger"]:["Viel höher","Etwas höher","Etwas niedriger","Viel niedriger"]);
+ return {id,code:code+(bin?" · binary":" · graded"),type:"single",text,opts:o.concat([DKO]),note:""};
+}
+const BENCH_NOTE="";
+
+const DOMS=["edu","adm","saf"];
+const DOMTXT={edu:"öffentliche Bildung",adm:"Behörden",saf:"öffentliche Sicherheit"};
+const DRAFT="";
+const ILLU="";
+const FACTS={
+ edu:{pos:[{t:"Im Jahr [YEAR] hatten in {REGION} [7] von 100 jungen Erwachsenen die Bildung vorzeitig abgebrochen. In {COUNTRY} insgesamt lag der Wert bei [9].",title:"Junge Erwachsene mit vorzeitigem Bildungsabbruch, pro 100",bars:[["{REGION}",7],["{COUNTRY}",9]]},
+   {t:"In unserer ersten Umfrage schätzten die Einwohner von {REGION}, dass etwa [13] von 100 jungen Erwachsenen die Bildung vorzeitig abgebrochen hatten. Die amtliche Zahl ist [7], also niedriger als gedacht.",title:"Frühe Schulabgänger pro 100: Schätzung der Einwohner und amtliche Zahl",bars:[["Schätzung der Einwohner",13],["Amtliche Zahl",7]]}],
+  neg:[{t:"Im Jahr [YEAR] hatten in {REGION} [13] von 100 jungen Erwachsenen die Bildung vorzeitig abgebrochen. In {COUNTRY} insgesamt lag der Wert bei [9].",title:"Junge Erwachsene mit vorzeitigem Bildungsabbruch, pro 100",bars:[["{REGION}",13],["{COUNTRY}",9]]},
+   {t:"In unserer ersten Umfrage schätzten die Einwohner von {REGION}, dass etwa [7] von 100 jungen Erwachsenen die Bildung vorzeitig abgebrochen hatten. Die amtliche Zahl ist [13], also höher als gedacht.",title:"Frühe Schulabgänger pro 100: Schätzung der Einwohner und amtliche Zahl",bars:[["Schätzung der Einwohner",7],["Amtliche Zahl",13]]}]},
+ adm:{pos:[{t:"Wir haben alle [24] Kommunalverwaltungen in {REGION} mit Fragen zu ihren Leistungen kontaktiert. [19] von ihnen haben geantwortet, viele davon ausführlich.",title:"Kommunalverwaltungen, die auf unsere Fragen geantwortet haben",bars:[["Geantwortet",19],["Nicht geantwortet",5]]},
+   {t:"In unserer ersten Umfrage gaben [72] von 100 Einwohnern von {REGION}, die mit einer Behörde zu tun hatten, an, dass das Personal sie sehr oder vollkommen respektvoll behandelt hat.",title:"Einwohner, die sehr oder vollkommen respektvoll behandelt wurden, pro 100",bars:[["Sehr oder vollkommen respektvoll",72],["Weniger respektvoll",28]]}],
+  neg:[{t:"Wir haben alle [24] Kommunalverwaltungen in {REGION} mit Fragen zu ihren Leistungen kontaktiert. Nur [9] von ihnen haben geantwortet.",title:"Kommunalverwaltungen, die auf unsere Fragen geantwortet haben",bars:[["Geantwortet",9],["Nicht geantwortet",15]]},
+   {t:"In unserer ersten Umfrage gaben [48] Einwohner von {REGION} an, dass sie sehr unzufrieden damit waren, wie eine Behörde ihr Anliegen bearbeitet hat.",title:"Einwohner, die mit der Bearbeitung ihres Anliegens sehr unzufrieden waren",bars:[["Sehr unzufrieden",48]]}]},
+ saf:{pos:[{t:"Im Jahr [YEAR] hatte {REGION} die niedrigste Rate polizeilich erfasster Fahrzeugdiebstähle aller Regionen unserer Studie: [95] pro 100.000 Einwohner.",title:"Polizeilich erfasste Fahrzeugdiebstähle pro 100.000 Einwohner",bars:[["{REGION}",95],["Durchschnitt der Regionen in unserer Studie",160]]},
+   {t:"In unserer ersten Umfrage gaben [72] von 100 Einwohnern von {REGION} an, dass sie sich nach Einbruch der Dunkelheit allein in ihrer Gegend sicher fühlen.",title:"Einwohner, die sich nach Einbruch der Dunkelheit allein sicher fühlen, pro 100",bars:[["Sicher oder sehr sicher",72],["Unsicher oder sehr unsicher",28]]}],
+  neg:[{t:"Im Jahr [YEAR] gab es in {REGION} mehr polizeilich erfasste Fahrzeugdiebstähle pro Einwohner als in [7] der [9] anderen Regionen unserer Studie: [210] pro 100.000 Einwohner.",title:"Polizeilich erfasste Fahrzeugdiebstähle pro 100.000 Einwohner",bars:[["{REGION}",210],["Durchschnitt der Regionen in unserer Studie",160]]},
+   {t:"In unserer ersten Umfrage gaben [41] von 100 Einwohnern von {REGION} an, dass sie sich nach Einbruch der Dunkelheit allein in ihrer Gegend unsicher fühlen.",title:"Einwohner, die sich nach Einbruch der Dunkelheit allein unsicher fühlen, pro 100",bars:[["Unsicher oder sehr unsicher",41],["Sicher oder sehr sicher",59]]}]}
+};
+const PLACEBO={
+ names:{lab:"Vornamen von Neugeborenen",facts:[{t:"Die häufigsten Vornamen für Kinder, die [YEAR] in {REGION} geboren wurden, waren [NAME A] und [NAME B].",title:"Häufigste Vornamen für Neugeborene, [YEAR]",bars:[["[Name 1]",212],["[Name 2]",198],["[Name 3]",175],["[Name 4]",160],["[Name 5]",151]]},
+   {t:"Etwa [40] verschiedene Vornamen wurden in jenem Jahr jeweils mehr als 50 in {REGION} geborenen Kindern gegeben.",title:"Vornamen, die mehr als 50 Neugeborenen gegeben wurden",bars:[["Mädchennamen",21],["Jungennamen",19]]}],sent:"die Vornamen, die Eltern ihren Kindern geben"},
+ places:{lab:"Orte des Alltags",facts:[{t:"In {REGION} gibt es etwa [3] Pizzerien und [5] Bäckereien pro 10.000 Einwohner.",title:"Geschäfte pro 10.000 Einwohner",bars:[["Bäckereien",5],["Pizzerien",3],["Eisdielen",1]]},
+   {t:"Auf 10.000 Einwohner von {REGION} kommen etwa [20] Friseursalons und [4] Blumenläden.",title:"Friseursalons und Blumenläden pro 10.000 Einwohner",bars:[["Friseursalons",20],["Blumenläden",4]]}],sent:"die Orte des Alltags, an denen Menschen sich treffen, essen und einkaufen"},
+ nature:{lab:"Tierwelt",facts:[{t:"Der Wildvogel, den Einwohner von {REGION} im Jahr [YEAR] am häufigsten gemeldet haben, war: [BIRD].",title:"Am häufigsten gemeldete Wildvögel, [YEAR]",bars:[["[Bird 1]",340],["[Bird 2]",290],["[Bird 3]",210],["[Bird 4]",180]]},
+   {t:"Im Jahr [YEAR] wurden in {REGION} etwa [BIRD SPECIES] verschiedene Vogelarten gemeldet.",title:"Gemeldete Vogelarten, [YEAR]",bars:[["Gemeldete Arten",160]]}],sent:"die Tierwelt der Region"}
+};
+const PKEYS=Object.keys(PLACEBO);
+function slots(){ // the three information blocks for this respondent, in display order
+ const a=S.assign;if(a.slots)return a.slots;
+ const n=Math.abs(+a.arm),sign=+a.arm>0?"pos":"neg";
+ const doms=shuffle(DOMS).slice(0,n),pl=shuffle(PKEYS);
+ const out=doms.map(d=>({k:d,dom:1,sign})).concat(pl.slice(0,3-n).map(k=>({k,dom:0})));
+ return a.slots=shuffle(out);
+}
+const slotName=s=>s.dom?DOMTXT[s.k]:PLACEBO[s.k].lab;
+function chartQ(f,s,last){
+ const val=s.dom?s.sign:"plc";
+ const close=last?(s.dom?`<p class="closing ${val}">Die obigen Informationen deuten darauf hin, dass die Qualität im Bereich ${DOMTXT[s.k]} in {REGION} ${s.sign==="pos"?"hoch":"niedrig"} ist.</p>`:`<p class="closing plc">Das waren einige Fakten zum Thema ${PLACEBO[s.k].lab} in {REGION}.</p>`):"";
+ return {type:"chart",text:f.t,title:f.title,bars:f.bars,val,close,note:ILLU+(s.dom?"":"")};
+}
+const TRANS=["Zuerst ging es um","Danach ging es um","Schließlich haben wir uns genauer angesehen:"];
+const NSENT={edu:{pos:"die Schulen. Hier brechen weniger junge Menschen ihre Bildung vorzeitig ab als in weiten Teilen des Landes, und viele der Eltern, mit denen wir gesprochen haben, waren mit der Schule ihres Kindes zufrieden.",neg:"die Schulen. Hier brechen mehr junge Menschen ihre Bildung vorzeitig ab als in weiten Teilen des Landes, und weniger Eltern als erwartet waren mit der Schule ihres Kindes zufrieden."},
+ adm:{pos:"die Behörden. Viele Einwohner sagten uns, dass das Personal sie mit Respekt behandelt hat, und viele Kommunalverwaltungen nahmen sich die Zeit, unsere Fragen ausführlich zu beantworten.",neg:"die Behörden. Viele Einwohner sagten uns, dass sie mit der Bearbeitung ihres Anliegens unzufrieden waren, und viele Kommunalverwaltungen haben unsere Fragen nicht beantwortet."},
+ saf:{pos:"die öffentliche Sicherheit. Fahrzeugdiebstähle sind hier selten, und die meisten Einwohner sagten uns, dass sie sich nach Einbruch der Dunkelheit in ihrer Gegend sicher fühlen.",neg:"die öffentliche Sicherheit. Fahrzeugdiebstähle sind hier häufiger als in den meisten untersuchten Regionen, und viele Einwohner sagten uns, dass sie sich nach Einbruch der Dunkelheit in ihrer Gegend nicht sicher fühlen."}};
+function narrative(){
+ const sl=slots(),arm=+S.assign.arm;
+ const body=sl.map((s,i)=>TRANS[i]+" "+(s.dom?NSENT[s.k][s.sign]:PLACEBO[s.k].sent+"."));
+ const p1="<p>Bevor wir weitermachen, möchten wir Ihnen noch etwas mehr über unsere Arbeit in {REGION} erzählen. In den vergangenen Monaten haben uns mehr als 200 Einwohnerinnen und Einwohner von {REGION} in unserer ersten Umfrage von ihren Erfahrungen berichtet, und wir haben amtliche Daten zu den öffentlichen Leistungen der Region ausgewertet. Im Rückblick sind uns einige Dinge besonders im Gedächtnis geblieben. <b>Nicht alles, was wir gefunden haben, entsprach unseren Erwartungen.</b></p><p>"+body.join("</p><p>")+"</p>";
+ const p2=arm===0?"<p>Am meisten ist uns im Gedächtnis geblieben, wie sehr jede Region ihren eigenen Charakter hat, bis hin zu kleinen Details des Alltags.</p>"
+  :"<p>Am meisten ist uns im Gedächtnis geblieben, dass hinter jeder dieser Antworten Menschen stehen: Einwohnerinnen und Einwohner von {REGION}, die "+(arm>0?"gute":"schlechte")+" Erfahrungen mit den öffentlichen Leistungen gemacht haben, auf die sie jeden Tag angewiesen sind.</p><p><b>Insgesamt deutet dies darauf hin, dass viele Bürgerinnen und Bürger die öffentlichen Leistungen in {REGION} "+(arm>0?"positiv sehen":"negativ sehen")+".</b></p>";
+ return [p1,p2];
+}
+const SCALE_NOTE="";
+function pages(){
+ const P=[];const add=p=>P.push(p);
+ add({id:"q0",qs:[{id:"Q0",code:"W2-Q0",type:"single",req:1,text:"Vor einigen Monaten haben Sie an unserer Studie zu öffentlichen Leistungen in Ihrer Gegend teilgenommen. Wir möchten Ihnen nun einige weitere Fragen stellen. Die Teilnahme ist freiwillig. Sie können Fragen überspringen oder jederzeit aufhören. Ihre Antworten werden für die Forschung verwendet. Sind Sie mit der Teilnahme einverstanden?",opts:["Ich stimme zu","Ich stimme nicht zu"],note:""}]});
+ add({id:"mv",qs:[{id:"MOVE",code:"Move",type:"single",text:"Sind Sie umgezogen, seit Sie an unserer ersten Umfrage teilgenommen haben ([MONTH YEAR])?",opts:["Nein","Ja, innerhalb von {REGION}","Ja, in eine andere Region in {COUNTRY}","Ja, in ein anderes Land",PNA],note:""+DRAFT}]});
+ add({id:"exp",qs:[()=>({id:"EXP",code:"Experiences",type:"multi",text:"Ist Ihnen seit Ihrer Teilnahme an unserer ersten Umfrage eines der folgenden Dinge passiert? Bitte wählen Sie alle zutreffenden Antworten aus.",opts:S.assign.exp.map(i=>["Ich hatte mit einer Behörde zu tun, auch online","Ich hatte Kontakt mit der Polizei","Ein Kind in meinem Haushalt hat die Schule begonnen oder beendet","Ich wurde Opfer eines Diebstahls oder einer anderen Straftat","Ich habe ein Kind bekommen oder adoptiert"][i]).concat([{t:"Nichts davon",x:1},{t:PNA,x:1}]),note:""+DRAFT})]});
+ add({id:"cv",qs:[{id:"CV",code:"Colour vision",type:"single",text:"Fällt es Ihnen schwer, Rot und Grün zu unterscheiden?",opts:["Ja","Nein",DKO,PNA],note:""+DRAFT}]});
+ add({id:"h",block:"Weitere öffentliche Leistungen",qs:[QUAL("H1","H1","Wie bewerten Sie insgesamt die Qualität der Gesundheitsversorgung, die den Menschen in Ihrer Umgebung zur Verfügung steht?",""+SCALE_NOTE),
+   {id:"H2",code:"H2",type:"single",text:"Gab es in den letzten 12 Monaten eine Situation, in der Sie eine ärztliche Untersuchung oder Behandlung gebraucht, aber nicht bekommen haben? Bitte zählen Sie zahnärztliche Behandlungen nicht mit.",opts:["Ja","Nein, ich habe die benötigte medizinische Versorgung erhalten","Ich brauchte keine medizinische Versorgung",DKO,PNA],note:""}]});
+ add({id:"hf",block:"Weitere öffentliche Leistungen",qs:[{id:"HF",code:"H-fair",type:"single",text:"Wie gerecht oder ungerecht behandeln die Gesundheitsdienste in {REGION} insgesamt Menschen mit unterschiedlichem Hintergrund?",opts:["Sehr ungerecht","Eher ungerecht","Weder gerecht noch ungerecht","Eher gerecht","Sehr gerecht",DKO],note:""}]});
+ add({id:"w",block:"Weitere öffentliche Leistungen",qs:[QUAL("W1","Welfare","Wie bewerten Sie insgesamt die Qualität der Sozialleistungen und der Unterstützung für bedürftige Menschen in {REGION}?",DRAFT+""),
+   {id:"W2",code:"Welfare",type:"single",text:"Wie gerecht oder ungerecht behandeln die für Sozialleistungen zuständigen Stellen in {REGION} insgesamt Menschen mit unterschiedlichem Hintergrund?",opts:["Sehr ungerecht","Eher ungerecht","Weder gerecht noch ungerecht","Eher gerecht","Sehr gerecht",DKO],note:DRAFT}]});
+ add({id:"in",block:"Weitere öffentliche Leistungen",qs:[QUAL("IN1","Infrastructure","Wie bewerten Sie insgesamt die Qualität der Straßen und des öffentlichen Verkehrs in {REGION}?",DRAFT),
+   ()=>relItem("RD_rel","Verkehrstote","War in einem typischen Jahr im Zeitraum [ROAD YEARS] die Zahl der Verkehrstoten in {REGION} im Verhältnis zur Einwohnerzahl höher oder niedriger als in {COUNTRY} insgesamt?",false)]});
+ add({id:"chg",block:"Weitere öffentliche Leistungen",qs:[{id:"CHG",code:"Change",type:"grid7",text:"Sind die folgenden Bereiche in {REGION} im Vergleich zu vor fünf Jahren besser oder schlechter geworden?",rows:["Staatliche Schulen","Öffentliche Verwaltungsleistungen","Die Polizei"],opts:["Viel schlechter","Etwas schlechter","Etwa gleich","Etwas besser","Viel besser",DKO],note:""+DRAFT}]});
+ add({id:"e5",block:"Weitere öffentliche Leistungen",qs:[()=>relItem("E5_rel","E5","Glauben Sie, dass in einem typischen Jahr im Zeitraum [EDUCATION YEARS] in {REGION} ein größerer oder ein kleinerer Anteil der Erwachsenen im Alter von [VERIFIED ADULT AGE RANGE] einen Hochschulabschluss oder einen anderen tertiären Abschluss hatte als in {COUNTRY} insgesamt?",true)]});
+ add({id:"e5n",block:"Weitere öffentliche Leistungen",qs:[{type:"bench",for:"E5_num",text:"Zum Vergleich: In den [OECD-Ländern] hatten etwa [E5 BENCHMARK] von 1.000 Erwachsenen im Alter von [25 bis 64] einen Hochschulabschluss.",note:BENCH_NOTE},
+   {id:"E5_num",code:"E5",type:"number",text:"Wie viele von 1.000 Erwachsenen dieser Altersgruppe in {REGION} hatten ungefähr einen solchen Abschluss?",sub:"Ihre beste Schätzung genügt. Niemand erwartet eine genaue Antwort, und jede Antwort hilft uns.",unit:"pro 1.000 Erwachsene",min:0,max:1000,dk:[DKO],note:""}]});
+ add({id:"o4",block:"Über Sie",qs:[()=>({id:"O4",code:"O4",type:"grid7",text:"Wie verbunden fühlen Sie sich mit den folgenden Gebieten?",rows:["Ihre Stadt oder Gemeinde","{REGION}","{COUNTRY}"],opts:["Überhaupt nicht","Ein wenig","Einigermaßen","Sehr","Äußerst",DKO],note:""})]});
+ add({id:"o3",block:"Über Sie",qs:[{id:"O3",code:"O3 · one period",type:"single",text:"Wo haben Sie im Alter von [AGE INTERVAL TBD] Jahren die meiste Zeit gelebt?",opts:["In {REGION}","Anderswo in {COUNTRY}",{t:"In einem anderen Land",text:true},DKO,PNA],note:""}]});
+ add({id:"pol",block:"Über Sie",qs:[{id:"D14",code:"D14",type:"scale",text:"Manche Menschen finden, der Staat sollte die Steuern senken, auch wenn das weniger öffentliche Leistungen bedeutet. Andere finden, er sollte mehr öffentliche Leistungen anbieten, auch wenn das höhere Steuern bedeutet. Wo würden Sie sich einordnen?",lo:"Steuern senken und weniger öffentliche Leistungen",hi:"Mehr öffentliche Leistungen und höhere Steuern",dk:()=>true,note:""}]});
+ add({id:"vote",block:"Über Sie",qs:[{id:"D12",code:"D12",type:"single",text:"Welche Partei haben Sie bei der [YEAR AND SPECIFIED NATIONAL ELECTION] gewählt?",opts:["[Party 1]","[Party 2]","[Party 3]","[Party 4]","[Party 5]","[Party 6]","[Party 7]","[Party 8]","Eine andere Partei oder ein anderer Kandidat","Leeren oder ungültigen Stimmzettel abgegeben","Nicht gewählt","War nicht wahlberechtigt","Weiß ich nicht mehr",PNA],note:""}]});
+ add({id:"app",block:"Über Sie",qs:[()=>({id:"APP",code:"Approval",type:"grid7",text:"Wie zufrieden oder unzufrieden sind Sie mit der Arbeit der folgenden Stellen?",rows:["Die Verwaltung Ihrer "+L().muni.replace(/ \(.*\)/,""),cap(L().regGov.replace(/^the /,"")),"Die nationale Regierung (in Deutschland: die Bundesregierung)"],opts:["Sehr unzufrieden","Eher unzufrieden","Weder zufrieden noch unzufrieden","Eher zufrieden","Sehr zufrieden",DKO],note:""+DRAFT})]});
+ add({id:"aot",block:"Über Sie",qs:[{id:"AOT",code:"AOT",type:"grid7",text:"Bitte geben Sie an, wie sehr Sie den einzelnen Aussagen zustimmen oder nicht zustimmen.",rows:["Menschen sollten Belege berücksichtigen, die ihren Überzeugungen widersprechen.","Seine Meinung zu ändern ist ein Zeichen von Schwäche.","Menschen sollten ihre Überzeugungen angesichts neuer Informationen oder Belege überdenken.","Es ist wichtig, an seinen Überzeugungen festzuhalten, auch wenn Belege gegen sie vorgebracht werden."],opts:["Stimme überhaupt nicht zu","Stimme eher nicht zu","Teils, teils","Stimme eher zu","Stimme voll zu"],note:""}]});
+ add({id:"ai",block:"Über Sie",qs:[{id:"AI1",code:"AI",type:"single",text:"Haben Sie in den letzten 12 Monaten einen Chatbot oder einen anderen automatischen Assistenten (KI) genutzt, um Informationen von einer Behörde zu erhalten oder sie zu kontaktieren?",opts:["Ja","Nein",DKO,PNA],note:""+DRAFT},
+   {id:"AI2",code:"AI",type:"single",text:"Wie fänden Sie es, wenn Behörden in {REGION} Routineanfragen mit KI bearbeiten würden?",opts:["Sehr negativ","Eher negativ","Weder negativ noch positiv","Eher positiv","Sehr positiv",DKO],note:DRAFT}]});
+ add({id:"tintro",block:"Informationen",qs:[{type:"info",text:"<p>Unsere Studie zur Qualität öffentlicher Leistungen in Ihrer Region hat Ergebnisse hervorgebracht, die wir mit Ihnen teilen möchten. Dazu gehören Ergebnisse unserer früheren Umfrage, an der Sie und mehr als 200 weitere Menschen aus Ihrer Region teilgenommen haben. Als Forschende haben wir diese Studie unabhängig von jeder Regierung durchgeführt und diese Informationen unabhängig erstellt.</p><p><b>Bitte lesen Sie die folgenden Seiten aufmerksam.</b></p>",note:""}]});
+ slots().forEach((s,i)=>{
+  const f=s.dom?FACTS[s.k][s.sign]:PLACEBO[s.k].facts;
+  const open={type:"info",text:"<p class='blockopen'>Die folgenden Informationen betreffen "+(s.dom?"die Qualität im Bereich "+DOMTXT[s.k]:PLACEBO[s.k].lab)+" in {REGION}.</p>"};
+  add({id:"t"+i+"a",block:"Information "+(i+1)+" von 3",seq:1,qs:[open,chartQ(f[0],s,false)]});
+  add({id:"t"+i+"b",block:"Information "+(i+1)+" von 3",seq:1,qs:[chartQ(f[1],s,true)]});
+ });
+ const nar=narrative();
+ if(S.assign.narr!=="0"){
+ add({id:"n1",block:"Informationen",seq:1,qs:[{id:"NARR1",code:"Narrative 1/2",type:"info",text:nar[0],note:""}]});
+ add({id:"n2",block:"Informationen",seq:1,qs:[{id:"NARR2",code:"Narrative 2/2",type:"info",text:nar[1],note:""}]});
+ }
+ add({id:"pc",block:"Zu den Informationen",qs:[()=>({id:"PC1",code:"PC1",type:"grid",text:"Wie positiv oder negativ waren die Informationen zu jedem dieser Themen?",rows:slots().map(s=>cap(slotName(s))),lo:"Sehr negativ",hi:"Sehr positiv",dk:()=>true,note:""}),
+   ()=>({id:"PC2",code:"PC2",type:"grid",text:"Wie überzeugend fanden Sie die Informationen zu jedem dieser Themen?",rows:slots().map(s=>cap(slotName(s))),lo:"Überhaupt nicht überzeugend",hi:"Völlig überzeugend",dk:()=>true,note:""})]});
+ add({id:"pc3",block:"Zu den Informationen",qs:[{id:"PC3",code:"PC3",type:"single",text:"Wie viel sagen Ihnen die gesehenen Informationen insgesamt über die Gesamtqualität der öffentlichen Leistungen in {REGION}?",opts:["Gar nichts","Ein wenig","Einige","Ziemlich viel","Sehr viel",DKO]},
+   ()=>({id:"RC",code:"Recall",type:"multi",text:"Welche dieser Themen behandelten die Informationen, die Sie gesehen haben? Bitte wählen Sie alle zutreffenden Antworten aus.",opts:rcOpts().map(cap).concat([{t:DKO,x:1}]),note:""})]});
+ add({id:"out1",block:"Öffentliche Leistungen in Ihrer Region",qs:[QUAL("E1","E1","Wie bewerten Sie insgesamt die Qualität der Bildung an staatlichen Grund- und weiterführenden Schulen in {REGION}?","Repeated from wave one: the mechanism test."),QUAL("A1","A1","Wie bewerten Sie insgesamt die Qualität der Leistungen der Behörden für Menschen, die in {REGION} leben?"),QUAL("S1","S1","Wie bewerten Sie insgesamt die Qualität der Polizeiarbeit für die Einwohner von {REGION}?")]});
+ add({id:"out2",block:"Öffentliche Leistungen in Ihrer Region",qs:[()=>({id:"TR",code:"Trust",type:"grid",text:"Wie sehr vertrauen Sie persönlich den folgenden Personen und Einrichtungen, auf einer Skala von 0 bis 10?",rows:["Die nationale Regierung (in Deutschland: die Bundesregierung)","Die Verwaltung Ihrer "+L().muni.replace(/ \(.*\)/,""),"Menschen, die in Behörden arbeiten, die Verwaltungsleistungen erbringen","Die Polizei"],lo:"Überhaupt kein Vertrauen",hi:"Volles Vertrauen",dk:()=>true,note:""})]});
+ add({id:"out3",block:"Öffentliche Leistungen in Ihrer Region",qs:[{id:"COMP",code:"Competence",type:"single",text:"Wie kompetent oder inkompetent sind die Menschen, die die öffentlichen Leistungen in {REGION} leiten?",opts:["Sehr inkompetent","Eher inkompetent","Weder kompetent noch inkompetent","Eher kompetent","Sehr kompetent",DKO],note:DRAFT},
+   {id:"CORR",code:"Corruption",type:"single",text:"Wie viele Amtsträger in {REGION} sind Ihrer Meinung nach in Korruption verwickelt?",opts:["Keine oder fast keine","Einige wenige","Einige","Viele","Alle oder fast alle",DKO],note:DRAFT}]});
+ add({id:"out4",block:"Öffentliche Leistungen in Ihrer Region",qs:[QUAL("GS1","State","Wie bewerten Sie insgesamt die Qualität der öffentlichen Leistungen in {COUNTRY}?",""+DRAFT),
+   {id:"GS2",code:"State",type:"single",text:"Sollte der Staat mehr oder weniger für öffentliche Leistungen in {REGION} ausgeben?",opts:["Viel weniger","Etwas weniger","Etwa so viel wie jetzt","Etwas mehr","Viel mehr",DKO],note:DRAFT}]});
+ add({id:"cjintro",keepText:1,qs:[{type:"info",text:"<p>Wie in unserer ersten Umfrage zeigen wir Ihnen nun einige Situationen, die für diese Umfrage erstellt wurden. Die Schulen, Kandidierenden und Orte sind Beispiele, keine Beschreibungen tatsächlicher Alternativen. <b>Bitte sagen Sie uns, wie Sie sich entscheiden würden, wenn Sie im echten Leben vor dieser Situation stünden.</b></p>",note:""}]});
+ S.assign.fam.forEach(f=>[1,2].forEach(t=>add({id:f+"_"+t,cj:{f,t},qs:[{id:f+"_"+t,code:f+" · task "+t,type:"conjoint",fam:f,task:t}]})));
+ add({id:"deb",qs:[()=>({type:"info",text:"<p><b>Zu den Informationen, die Sie gesehen haben.</b> Vorhin in dieser Umfrage haben wir Ihnen einige Ergebnisse zu diesen Themen gezeigt: "+slots().map(slotName).join(", ")+" in {REGION}. Forschende variieren oft, welche Ergebnisse Menschen sehen, um zu verstehen, wie Informationen Meinungen prägen. Hier sind die genauen Zahlen hinter dem, was Sie gesehen haben: [TABLE OF THE FIGURES SHOWN TO THIS RESPONDENT]. Einen Überblick über alle unsere Ergebnisse finden Sie auf [PROJECT WEBSITE].</p>",note:""+DRAFT})]});
+ add({id:"end",end:1,qs:[{type:"end"}]});
+ return P;
+}
+const CUTS=[
+ {k:"e5",g:"",lab:"",ids:["E5_rel","E5_num"]},
+ {k:"comp",g:"",lab:"",ids:["COMP","CORR"]},
+ {k:"in2",g:"",lab:"",ids:["IN1"]},
+ {k:"rd",g:"",lab:"",ids:["RD_rel"]},
+ {k:"ai",g:"",lab:"",ids:["AI1","AI2"]},
+ {k:"h1",g:"",lab:"",ids:["H1"]},
+ {k:"h2",g:"",lab:"",ids:["H2"]},
+ {k:"hf",g:"",lab:"",ids:["HF"]},
+ {k:"wel",g:"",lab:"",ids:["W1","W2"]},
+ {k:"chg",g:"",lab:"",ids:["CHG"]},
+ {k:"o4",g:"",lab:"",ids:["O4"]},
+ {k:"app",g:"",lab:"",ids:["APP"]},
+ {k:"cv",g:"",lab:"",ids:["CV"]},
+ {k:"narr",g:"",lab:"",ids:["NARR1","NARR2"]},
+ {k:"pc2",g:"",lab:"",ids:["PC2"]},
+ {k:"pc3",g:"",lab:"",ids:["PC3"]},
+ {k:"gs",g:"",lab:"",ids:["GS1","GS2"]},
+ {k:"cj2",g:"",lab:"",ids:["C1_2","C2_2","C3_2"]}
+];
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+function rcOpts(){
+ if(!S.assign.rc){const shown=slots().map(slotName),other=PKEYS.map(k=>PLACEBO[k].lab).filter(l=>!shown.includes(l));
+  S.assign.rc=shuffle(shown.concat(["Gesundheitsversorgung","Straßen und öffentlicher Verkehr"],other).slice(0,6));}
+ return S.assign.rc;
+}
+
+const CJ={
+ C1:{intro:()=>"Ein Freund oder eine Freundin sucht eine Grundschule für das eigene Kind. Beide Schulen sind nicht religiös, haben einen freien Platz, unterrichten die vorgeschriebenen Fächer und können auf die Bedürfnisse des Kindes eingehen. Eine Bürgerinitiative im Bezirk bezahlt an beiden Schulen den Schulbesuch und die Schulmaterialien, <b>sodass der Familie an keiner der beiden Schulen zusätzliche Kosten entstehen.</b> Welche Schule würden Sie empfehlen?",
+  lab:["Schule A","Schule B"],
+  attrs:()=>[["Träger der Schule",L().c1],["Fahrzeit mit verfügbaren Verkehrsmitteln",["10 Minuten","30 Minuten"]],["Schüler, die am Ende der Grundschule das erwartete Leseniveau erreichen",["75 von 100","85 von 100"]],["Schüler mit Migrationshintergrund",["Etwa 2 von 10","Etwa 4 von 10"]]],
+  note:""},
+ C2:{intro:()=>"Stellen Sie sich zwei Kandidierende bei einer nationalen Wahl vor. Beide können die nationale Politik zu öffentlichen Leistungen beeinflussen. Ihre Vorschläge gelten für das ganze Land. Keiner der beiden würde die Staatsverschuldung erhöhen. Eine Lücke zwischen ihren Steuer- und Ausgabenvorschlägen würde durch Änderungen bei anderen öffentlichen Ausgaben ausgeglichen. <b>Wen würden Sie wählen?</b> Wenn Sie nicht wahlberechtigt sind, antworten Sie bitte so, als ob Sie es wären.<br><span class='small'>Öffentliche Leistungen sind hier öffentlich finanzierte Leistungen wie Schulen, Polizei, Gesundheitsversorgung und Behörden.</span>",
+  lab:["Kandidat/in A","Kandidat/in B"],
+  attrs:()=>[["Ausgaben für öffentliche Leistungen und Steuern der Haushalte",["__pkg"]],["Wer öffentlich finanzierte Leistungen erbringt",["Hauptsächlich Beschäftigte des öffentlichen Dienstes","Hauptsächlich Beschäftigte privater Organisationen im staatlichen Auftrag"]],["Wie Mittel für Projekte verteilt werden",["Überall dieselben veröffentlichten, bedarfsorientierten Regeln","Vorrang für Gebiete, in denen der Kandidat mehr Stimmen erhalten hat"]],["Erfahrung in einem gewählten Amt",["2 Jahre","7 Jahre"]]],
+  note:""},
+ C3:{intro:()=>"Ein Freund oder eine Freundin zieht in eine andere Gegend in diesem Land. Die Wohnungen in den beiden Gegenden sind in Größe und Qualität ähnlich, und beide Gegenden liegen gleich nah an Arbeit, Familie und Freunden. Die Polizei würde in beiden Gegenden weiterhin auf Notrufe reagieren. Ihr Freund oder Ihre Freundin verdient netto [FIXED LOCAL MONTHLY TAKE-HOME INCOME] im Monat. Welche Gegend würden Sie empfehlen?",
+  lab:["Gegend A","Gegend B"],
+  attrs:()=>[["Regelmäßige Streifen der Polizei",["Die Polizei patrouilliert regelmäßig","Die Polizei patrouilliert selten"]],["Zusätzlicher privater Sicherheitsdienst",["Keine private Streife","Eine zugelassene private Firma patrouilliert nachts"]],["Monatliche Wohnkosten insgesamt",["25 % des Nettoeinkommens Ihres Freundes oder Ihrer Freundin [≈ 25% OF FIXED INCOME]","35 % des Nettoeinkommens Ihres Freundes oder Ihrer Freundin [≈ 35% OF FIXED INCOME]"]],["Erfasste Diebstähle im Vorjahr",["5 pro 1.000 Einwohner","15 pro 1.000 Einwohner"]]],
+  note:""}
+};
+const PKG=[["Gesamtbudget für öffentlich finanzierte Leistungen 10 % größer","Höher um einen Betrag von 1 % des aktuellen Nettoeinkommens [≈ local amount]"],["Unverändert","Unverändert"],["Gesamtbudget für öffentlich finanzierte Leistungen 10 % kleiner","Niedriger um einen Betrag von 1 % des aktuellen Nettoeinkommens [≈ local amount]"]];
+function cjProfiles(f,t){
+ const k=f+"_"+t;if(S.assign.cj[k])return S.assign.cj[k];
+ const at=CJ[f].attrs();let p;
+ do{p=[0,1].map(()=>at.map(a=>a[1][0]==="__pkg"?Math.floor(Math.random()*3):Math.floor(Math.random()*a[1].length)));}while(p[0].join()===p[1].join());
+ return S.assign.cj[k]=p;
+}
+
+let FLOW=[],cur=0;
+const card=document.getElementById("card");
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");}
+function head(q){return (q.code?`<span class="code">${q.code}</span>`:"")+(q.type!=="end"?`<span class="est" title="GfS+ ${fmtS(gfsPts(q)*5)} · Pew points ${fmtS(pewPts(q)*900/85)}">~${fmtS(estSec(q))}</span>`:"")+(q.id&&q.id!=="Q0"?`<button type="button" class="hide" data-hide="${q.id}" title="Remove this question from the survey">Hide</button> `:"");}
+function noteH(q){return q.note?`<div class="note">${fill(q.note)}</div>`:"";}
+function optT(o){return typeof o==="string"?o:o.t;}
+function render(){
+ const p=FLOW[cur];S._t0=Date.now();
+ const qs=qsOf(p).filter(qVis);p._qs=qs;
+ let h=p.block?`<div class="small" style="margin-bottom:12px">${p.block}</div>`:"";
+ if(!p.end)h+=`<div class="pagest">Estimated time for this page: ${Object.values(METHODS).map(m=>m.lab+" "+fmtS(qs.reduce((n,q)=>n+m.f(q),0))).join(" · ")}</div>`;
+ for(const q of qs)h+=renderQ(q);
+ if(p.seq)h+=`<div class="lock">Ihre Antwort wird gespeichert, wenn Sie fortfahren. Sie können danach nicht zurückgehen, um sie zu ändern.</div>`;
+ card.innerHTML=h;
+ bind(qs);
+ document.getElementById("back").disabled=cur===0||!!p.seq||!!(S.hist.length&&FLOW[S.hist[S.hist.length-1]].seq)||p.end||p.id==="q0end";
+ document.getElementById("next").style.display=p.end||p.id==="q0end"?"none":"";
+ document.getElementById("next").textContent=p.id==="q0"?"Start":"Weiter";
+ const vis=FLOW.length;document.getElementById("prog").style.width=Math.round(100*cur/(vis-1))+"%";
+ window.scrollTo(0,0);
+}
+function renderQ(q){
+ const v=A(q.id);
+ switch(q.type){
+ case"info":return `<div class="q intro">${fill(q.text)}</div>`;
+ case"bench":return `<div class="bench">${fill(q.text)}${noteH(q)}</div>`;
+ case"single":return `<div class="q"><p class="qt">${head(q)}${fill(q.text)}</p>${q.sub?`<p class="qs">${fill(q.sub)}</p>`:""}`+q.opts.map(o=>{const t=optT(o);return `<label class="opt ${v===t?"on":""}"><input type="radio" name="${q.id}" value="${esc(t)}" ${v===t?"checked":""}><span>${fill(t)}${o.text?` <input type="text" data-other="${q.id}" value="${esc(A(q.id+"_text")||"")}">`:""}</span></label>`}).join("")+noteH(q)+`</div>`;
+ case"multi":return `<div class="q"><p class="qt">${head(q)}${fill(q.text)}</p>${q.sub?`<p class="qs">${fill(q.sub)}</p>`:""}`+q.opts.map(o=>{const t=optT(o),on=(v||[]).includes(t);return `<label class="opt ${on?"on":""}"><input type="checkbox" name="${q.id}" value="${esc(t)}" data-x="${o.x?1:0}" ${on?"checked":""}><span>${fill(t)}${o.text?` <input type="text" data-other="${q.id}" value="${esc(A(q.id+"_text")||"")}">`:""}</span></label>`}).join("")+noteH(q)+`</div>`;
+ case"scale":return `<div class="q"><p class="qt">${head(q)}${fill(q.text)}</p>${scaleH(q.id,v,q)}${noteH(q)}</div>`;
+ case"grid":return `<div class="q"><p class="qt">${head(q)}${fill(q.text)}</p>`+q.rows.map((r,i)=>`<div class="row"><div class="rowt">${fill(r)}</div>${scaleH(q.id+"_"+i,A(q.id+"_"+i),q)}</div>`).join("")+noteH(q)+`</div>`;
+ case"grid7":return `<div class="q"><p class="qt">${head(q)}${fill(q.text)}</p>`+q.rows.map((r,i)=>`<div class="row"><div class="rowt">${fill(r)}</div><select data-g7="${q.id}_${i}"><option value="">Bitte wählen</option>${q.opts.map(o=>`<option ${A(q.id+"_"+i)===o?"selected":""}>${o}</option>`).join("")}</select></div>`).join("")+noteH(q)+`</div>`;
+ case"number":{const dk=q.dk||[];return `<div class="q"><p class="qt">${head(q)}${fill(q.text)}</p>${q.sub?`<p class="qs">${fill(q.sub)}</p>`:""}<input class="num" type="number" step="any" min="${q.min}" max="${q.max}" id="n_${q.id}" value="${typeof v==="number"?v:""}"><span class="unit">${fill(q.unit||"")}</span><div>`+dk.map(d=>`<label class="opt" style="display:inline-flex;margin-right:8px"><input type="checkbox" data-ndk="${q.id}" value="${d}" ${v===d?"checked":""}><span>${d}</span></label>`).join("")+`</div>${noteH(q)}</div>`;}
+ case"text":{const val=v??(q.def?q.def():"");return `<div class="q"><p class="qt">${head(q)}${fill(q.text)}</p><input class="txt" type="text" id="t_${q.id}" value="${esc(val)}">${noteH(q)}</div>`;}
+ case"textarea":return `<div class="q"><p class="qt">${head(q)}${fill(q.text)}</p>${q.sub?`<p class="qs">${q.sub}</p>`:""}<textarea id="t_${q.id}">${esc(v||"")}</textarea>${noteH(q)}</div>`;
+ case"conjoint":return cjH(q);
+ case"chart":return chartH(q);
+ case"end":return endH();
+ }
+ return "";
+}
+function scaleH(id,v,q){
+ let h=`<div class="scale" data-scale="${id}">`;
+ for(let i=0;i<=10;i++)h+=`<button type="button" data-v="${i}" class="${v===i?"on":""}">${i}</button>`;
+ if(q.dk&&q.dk())h+=`<button type="button" class="dk ${v===DKO?"on":""}" data-v="${DKO}">${DKO}</button>`;
+ return h+`</div><div class="ends"><span>0 = ${q.lo}</span><span>10 = ${q.hi}</span></div>`;
+}
+function chartH(q){
+ const col={pos:S.assign.col==="blue"?"#2f6db5":"#2e8b57",neg:"#c0392b",plc:"#d39b2a"}[q.val];
+ const mx=Math.max(...q.bars.map(b=>b[1]));
+ const rows=q.bars.map(b=>`<div class="cbar"><span class="cl">${fill(b[0])}</span><span class="ct"><span style="width:${Math.round(100*b[1]/mx)}%;background:${col}"></span></span><span class="cv">${b[1]}</span></div>`).join("");
+ return `<div class="q"><span class="est">~${fmtS(estSec(q))}</span><p class="msg">${fill(q.text)}</p><div class="chart"><div class="ctitle">${fill(q.title)}</div>${rows}</div>${q.close?fill(q.close):""}${noteH(q)}</div>`;
+}
+function cjH(q){
+ const c=CJ[q.fam],at=c.attrs(),prof=cjProfiles(q.fam,q.task),ord=S.assign.attrOrder[q.fam];
+ const cell=(pi,ai)=>{const a=at[ai],l=prof[pi][ai];if(a[1][0]==="__pkg")return null;return a[1][l];};
+ let rows="";
+ for(const ai of ord){
+  if(at[ai][1][0]==="__pkg"){rows+=`<tr><th>Ausgaben für öffentliche Leistungen</th><td>${PKG[prof[0][ai]][0]}</td><td>${PKG[prof[1][ai]][0]}</td></tr><tr><th>Steuern der Haushalte</th><td>${fill(PKG[prof[0][ai]][1])}</td><td>${fill(PKG[prof[1][ai]][1])}</td></tr>`;continue;}
+  rows+=`<tr><th>${at[ai][0]}</th><td>${fill(cell(0,ai))}</td><td>${fill(cell(1,ai))}</td></tr>`;
+ }
+ const v=A(q.id);
+ return `<div class="q"><p class="qt">${head(q)}Entscheidung ${q.task} von 2</p><p>${fill(c.intro())}</p><table class="cj"><thead><tr><th></th><th>${c.lab[0]}</th><th>${c.lab[1]}</th></tr></thead><tbody>${rows}</tbody></table><div class="cjbtns">${c.lab.map(l=>`<button type="button" class="btn2 ${v===l?"on":""}" data-cj="${q.id}" data-v="${l}">${l}</button>`).join("")}</div>${noteH({note:c.note+(q.fam==="C2"?"":"")+" Attribute order randomised once per respondent and kept across both tasks."})}</div>`;
+}
+function endH(){
+ const mins=((Date.now()-S.start)/60000).toFixed(1);S.done=true;save();
+ return `<div class="q"><p class="qt">Thank you for taking part.</p><div class="note">Reviewer summary: ${mins} minutes from consent to this page; ${Object.keys(S.ans).length} answers recorded; pages shown: ${S.hist.length+1}. Arm ${S.assign.arm}; blocks ${slots().map(s=>s.dom?DOMTXT[s.k]+" ("+s.sign+")":"placebo: "+PLACEBO[s.k].lab).join(" → ")}; narrative ${S.assign.narr==="1"?"shown":"not shown"}; conjoint order ${S.assign.fam.join(", ")}.<br><button type="button" onclick="download()" style="margin-top:8px">Download answers (JSON)</button></div></div>`;
+}
+function bind(qs){
+ card.querySelectorAll("input[type=radio]").forEach(e=>e.onchange=()=>{S.ans[e.name]=e.value;card.querySelectorAll(`input[name="${e.name}"]`).forEach(x=>x.closest("label").classList.toggle("on",x.checked));});
+ card.querySelectorAll("input[type=checkbox][name]").forEach(e=>e.onchange=()=>{
+  const all=[...card.querySelectorAll(`input[name="${e.name}"]`)];
+  if(e.checked){if(e.dataset.x==="1")all.forEach(x=>{if(x!==e)x.checked=false;});else all.forEach(x=>{if(x.dataset.x==="1")x.checked=false;});}
+  S.ans[e.name]=all.filter(x=>x.checked).map(x=>x.value);all.forEach(x=>x.closest("label").classList.toggle("on",x.checked));});
+ card.querySelectorAll("[data-other]").forEach(e=>{e.oninput=()=>{S.ans[e.dataset.other+"_text"]=e.value;};e.onclick=ev=>ev.stopPropagation();});
+ card.querySelectorAll("[data-scale]").forEach(d=>d.querySelectorAll("button").forEach(b=>b.onclick=()=>{const v=b.dataset.v;S.ans[d.dataset.scale]=v===DKO?v:+v;d.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));}));
+ card.querySelectorAll("[data-g7]").forEach(s=>s.onchange=()=>{S.ans[s.dataset.g7]=s.value||undefined;});
+ card.querySelectorAll("input.num").forEach(e=>e.oninput=()=>{const id=e.id.slice(2);S.ans[id]=e.value===""?undefined:+e.value;card.querySelectorAll(`[data-ndk="${id}"]`).forEach(x=>x.checked=false);});
+ card.querySelectorAll("[data-ndk]").forEach(e=>e.onchange=()=>{const id=e.dataset.ndk;card.querySelectorAll(`[data-ndk="${id}"]`).forEach(x=>{if(x!==e)x.checked=false;});if(e.checked){S.ans[id]=e.value;document.getElementById("n_"+id).value="";}else S.ans[id]=undefined;});
+ card.querySelectorAll("input.txt,textarea").forEach(e=>{const id=e.id.slice(2);if(e.value&&A(id)===undefined)S.ans[id]=e.value;e.oninput=()=>{S.ans[id]=e.value;};});
+ card.querySelectorAll("[data-hide]").forEach(b=>b.onclick=ev=>{ev.preventDefault();HIDDEN.add(b.dataset.hide);saveHidden();refreshPanel();
+  if(!pageVisible(FLOW[cur])){let i=cur+1;while(i<FLOW.length&&!pageVisible(FLOW[i]))i++;cur=i;}render();});
+ card.querySelectorAll("[data-cj]").forEach(b=>b.onclick=()=>{S.ans[b.dataset.cj]=b.dataset.v;card.querySelectorAll(`[data-cj="${b.dataset.cj}"]`).forEach(x=>x.classList.toggle("on",x===b));const er=card.querySelector(".err");if(er)er.remove();});
+}
+function next(){
+ const p=FLOW[cur];
+ const need=(p._qs||[]).filter(q=>q.req||q.type==="conjoint").filter(q=>A(q.id)===undefined);
+ if(need.length){if(!card.querySelector(".err"))card.insertAdjacentHTML("beforeend",`<div class="err">${need[0].type==="conjoint"?"Bitte wählen Sie eine der beiden Möglichkeiten, um fortzufahren.":"Bitte wählen Sie eine Antwort, um fortzufahren."}</div>`);return;}
+ S.t[p.id]=(S.t[p.id]||0)+(Date.now()-S._t0);
+ if(p.id==="q0"&&A("Q0")==="Ich stimme nicht zu"){card.innerHTML=`<div class="q"><p class="qt">Vielen Dank. Die Umfrage endet hier.</p></div>`;document.getElementById("next").style.display="none";return;}
+ let i=cur+1;while(i<FLOW.length&&!pageVisible(FLOW[i]))i++;
+ S.hist.push(cur);cur=i;save();render();
+}
+function back(){if(!S.hist.length)return;cur=S.hist.pop();render();}
+function save(){try{localStorage.setItem("eq_w2_proto",JSON.stringify({ans:S.ans,assign:S.assign,country:S.country,region:S.region,t:S.t}));}catch(e){}}
+function download(){
+ const blob=new Blob([JSON.stringify({version:"w2-0.2",country:S.country,region:S.region,assign:S.assign,answers:S.ans,hidden:[...HIDDEN],cuts:[...CUTON],seconds_per_page:Object.fromEntries(Object.entries(S.t).map(([k,v])=>[k,Math.round(v/1000)])),total_minutes:+((Date.now()-S.start)/60000).toFixed(1)},null,1)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="wave_two_prototype_answers.json";a.click();
+}
+
+const $=id=>document.getElementById(id);
+function panelFromState(){
+ $("s_country").innerHTML=Object.keys(C).map(k=>`<option value="${k}">${k} – ${C[k].name.replace(/^the /,"")}</option>`).join("");
+ $("s_country").value=S.country;regionOpts();$("s_region").value=S.region;
+ ["arm","narr","col"].forEach(k=>$("s_"+k).value=S.assign[k]);
+ document.body.classList.toggle("blue",S.assign.col==="blue");
+}
+function totals(){
+ const all=FLOW.filter(p=>!p.end&&idsVisible(p)),base=all.filter(p=>!p.show);
+ const o={};for(const k in METHODS)o[k]={max:all.reduce((n,p)=>n+pageSum(p,METHODS[k].f),0),base:base.reduce((n,p)=>n+pageSum(p,METHODS[k].f),0)};return o;
+}
+function withCuts(on,fn){const keep=[CUTON,CUTIDS,FLOW];CUTON=on;CUTIDS=cutIds(on);FLOW=pages();const r=fn();[CUTON,CUTIDS,FLOW]=keep;return r;}
+function refreshPanel(){
+ CUTIDS=cutIds(CUTON);
+ const t=totals(),M=Object.keys(METHODS);
+ $("esttot").innerHTML=`<table class="sum"><tr><td></td>${M.map(k=>`<td><b>${METHODS[k].lab}</b></td>`).join("")}</tr><tr><td>Every page shown (maximum route)</td>${M.map(k=>`<td>${fmtS(t[k].max)}</td>`).join("")}</tr><tr><td>Only pages without routing</td>${M.map(k=>`<td>${fmtS(t[k].base)}</td>`).join("")}</tr></table><div>Cuts ticked: ${CUTON.size}; questions hidden by hand: ${HIDDEN.size}</div>`;
+ const full=withCuts(new Set(),totals);let g="",h="";
+ for(const c of CUTS){
+  const r=withCuts(new Set([c.k]),totals);
+  if(c.g!==g){g=c.g;h+=`<h4>${g}</h4>`;}
+  h+=`<label><input type="checkbox" data-cut="${c.k}" ${CUTON.has(c.k)?"checked":""}><span>${c.lab}</span><span class="sv" title="Rule of thumb · GfS+ · Pew points">−${M.map(k=>Math.round(full[k].max-r[k].max)).join(" / ")} s</span></label>`;
+ }
+ $("cutlist").innerHTML=h;
+ $("cutlist").querySelectorAll("[data-cut]").forEach(b=>b.onchange=()=>{b.checked?CUTON.add(b.dataset.cut):CUTON.delete(b.dataset.cut);saveCuts();const id=FLOW[cur]&&FLOW[cur].id;FLOW=pages();refreshPanel();const i=FLOW.findIndex(p=>p.id===id);cur=i<0?0:i;if(!pageVisible(FLOW[cur])){let j=cur+1;while(j<FLOW.length&&!pageVisible(FLOW[j]))j++;cur=j;}render();});
+ $("hiddenlist").innerHTML=HIDDEN.size?[...HIDDEN].map(id=>`<div><span>${id}</span><button data-unhide="${id}">Show</button></div>`).join(""):"None";
+ $("hiddenlist").querySelectorAll("[data-unhide]").forEach(b=>b.onclick=()=>{HIDDEN.delete(b.dataset.unhide);saveHidden();refreshPanel();render();});
+}
+function regionOpts(){$("s_region").innerHTML=C[$("s_country").value].regions.map(r=>`<option>${r}</option>`).join("");}
+function start(keep){S=newState(keep);CUTIDS=cutIds(CUTON);FLOW=pages();cur=0;panelFromState();refreshPanel();render();}
+function fromPanel(){return {country:$("s_country").value,region:$("s_region").value,assign:{arm:$("s_arm").value,narr:$("s_narr").value,col:$("s_col").value}};}
+$("s_country").onchange=regionOpts;
+$("b_restart").onclick=()=>start(fromPanel());
+$("b_rand").onclick=()=>start({country:$("s_country").value,region:$("s_region").value});
+$("b_dl").onclick=download;
+$("b_unhide").onclick=()=>{HIDDEN.clear();saveHidden();refreshPanel();render();};
+$("s_codes").onchange=()=>document.body.classList.toggle("hidecodes",!$("s_codes").checked);
+$("pbtn").onclick=()=>{refreshPanel();$("panel").classList.toggle("open");};
+$("next").onclick=next;$("back").onclick=back;
+// ---------------------------------------------------------------- tester layer
+// Inlined by build_prototypes.py into a copy of a master prototype, just before the final start() call.
+// It turns the review prototype into the version shared with external testers:
+// start page, no review panel or codes, "Kommentar hinzufügen" under each question, post-survey questions,
+// plausible dummy values for placeholders, and automatic sending of timings and comments.
+// Substantive answers to the survey questions are NOT sent.
+const TCFG=window.EQ_TESTER; // {version, wave, lang, source_sha, built, endpoint, contact, minutes, countries}
+document.body.classList.add("tester","hidecodes");
+HIDDEN.clear();CUTON.clear(); // testers always see the full current version
+document.querySelector(".banner span").textContent="EQUILIBRIUM · "+"Umfrage-Prototyp zum Testen"+" · "+TCFG.version;
+document.documentElement.lang=TCFG.lang;
+// Testers' answers are never kept in browser storage (the master saves them for reviewers).
+save=function(){};try{localStorage.removeItem("eq_w1_proto");localStorage.removeItem("eq_w2_proto");}catch(e){}
+
+// ---------- dummy values for placeholders (illustrative only)
+const TD={
+ DE:{cur:v=>"€"+v,inc:[1250,1750,2250,2750,3250,3900,4600,5500,7000],take:2400,elec:"Bundestagswahl 2025",parties:["CDU/CSU","AfD","SPD","Bündnis 90/Die Grünen","Die Linke","BSW","FDP"],names:["Sophia","Noah","Emilia","Matteo","Emma"],birds:["Kohlmeise","Amsel","Haussperling","Blaumeise"]},
+ DK:{cur:v=>v+" kr.",inc:[15000,20000,25000,30000,36000,42000,50000,58000,70000],take:24000,elec:"Parlamentswahl 2022 (Folketing)",parties:["Socialdemokratiet","Venstre","Danmarksdemokraterne","SF – Socialistisk Folkeparti","Liberal Alliance","Moderaterne","Det Konservative Folkeparti","Enhedslisten"],names:["Alma","William","Ella","Noah","Emma"],birds:["Kohlmeise","Amsel","Haussperling","Blaumeise"]},
+ IT:{cur:v=>"€"+v,inc:[1000,1400,1800,2200,2600,3100,3700,4500,5800],take:1700,elec:"Parlamentswahl 2022",parties:["Fratelli d'Italia","Partito Democratico","Movimento 5 Stelle","Lega","Forza Italia","Azione – Italia Viva","Alleanza Verdi e Sinistra","+Europa"],names:["Sofia","Leonardo","Aurora","Francesco","Giulia"],birds:["Haussperling","Amsel","Kohlmeise","Türkentaube"]},
+ PL:{cur:v=>v+" zł",inc:[3500,4800,6000,7200,8500,10000,11800,14000,18000],take:5800,elec:"Parlamentswahl 2023 (Sejm)",parties:["Prawo i Sprawiedliwość","Koalicja Obywatelska","Trzecia Droga","Lewica","Konfederacja","Bezpartyjni Samorządowcy"],names:["Zofia","Antoni","Hanna","Jan","Laura"],birds:["Haussperling","Kohlmeise","Amsel","Weißstorch"]},
+ SE:{cur:v=>v+" kr",inc:[16000,22000,28000,34000,40000,47000,55000,64000,78000],take:27000,elec:"schwedische Reichstagswahl 2022",parties:["Socialdemokraterna","Sverigedemokraterna","Moderaterna","Vänsterpartiet","Centerpartiet","Kristdemokraterna","Miljöpartiet","Liberalerna"],names:["Alice","Noah","Olivia","Hugo","Astrid"],birds:["Kohlmeise","Amsel","Haussperling","Elster"]},
+ US:{cur:v=>"$"+v,inc:[2500,3500,4500,5500,6700,8000,9800,12000,16000],take:4200,elec:"2024 presidential election",parties:["Kamala Harris (Democratic Party)","Donald Trump (Republican Party)"],names:["Olivia","Liam","Emma","Noah","Charlotte"],birds:["American robin","Northern cardinal","Mourning dove","Blue jay"]}
+};
+function tMail(){const a=[TCFG.contact].concat(TCFG.contact_cc||[]).filter(Boolean);return a.map(x=>"<a href='mailto:"+x+"?subject=EQUILIBRIUM%20survey%20test%20"+TCFG.version+"'>"+x+"</a>").join(", ");}
+const tfmt=n=>n.toLocaleString({en:"en-US",de:"de-DE",sv:"sv-SE",el:"el-GR"}[TCFG.lang]||"en-US");
+function tDummy(key){
+ const d=TD[S.country],k=key.trim();
+ let m;
+ if(/^[\d.,]+$/.test(k)||/^\d+ to \d+$/.test(k)||k==="OECD countries")return k;
+ const BM={"EL BENCHMARK":"95","ES BENCHMARK":S.country==="PL"?"55%":S.country==="DE"?"60":"850","ID BENCHMARK":"3","HOMICIDE BENCHMARK":"3","VT BENCHMARK":"150","E5 BENCHMARK":"400","BIRD SPECIES":"180","VERIFIED AGE RANGE":"18 bis 24","VERIFIED ADULT AGE RANGE":"25 bis 64"};
+ if(BM[k])return BM[k];
+ if((m=k.match(/^≈ (\d+)% OF FIXED INCOME$/)))return "≈ "+d.cur(tfmt(Math.round(d.take*m[1]/100/10)*10));
+ if(k==="≈ local amount")return "";
+ if(/YEARS$/.test(k))return "2019 bis 2023";
+ if(k==="YEAR")return "2024";
+ if(k==="MONTH YEAR")return "früher in diesem Jahr";
+ if(k==="YEAR AND SPECIFIED NATIONAL ELECTION")return d.elec;
+ if((m=k.match(/^Party (\d+)$/)))return d.parties[+m[1]-1]||"";
+ if((m=k.match(/^Band (\d+)$/))){const i=+m[1]-1,b=d.inc;return i===0?"Weniger als "+d.cur(tfmt(b[0])):i>=b.length?d.cur(tfmt(b[b.length-1]))+" oder mehr":d.cur(tfmt(b[i-1]))+" bis "+d.cur(tfmt(b[i]-1));}
+ if(k==="FIXED LOCAL MONTHLY TAKE-HOME INCOME")return d.cur(tfmt(d.take));
+ if(k==="AGE INTERVAL TBD")return "12 bis 19";
+ if((m=k.match(/^Name (\d)$/)))return d.names[+m[1]-1];
+ if(k==="NAME A")return d.names[0];if(k==="NAME B")return d.names[1];
+ if((m=k.match(/^Bird (\d)$/)))return d.birds[+m[1]-1];
+ if(k==="BIRD")return d.birds[0].toLowerCase();
+ if(k==="PROJECT WEBSITE")return "unserer Projektwebsite";
+ if(k==="TABLE OF THE FIGURES SHOWN TO THIS RESPONDENT")return "(in der echten Umfrage erscheint hier eine Tabelle mit den genauen Zahlen, die Sie gesehen haben)";
+ if(k==="Placeholder"||k==="local denominations where needed")return "";
+ if(k==="Country-specific list: primary or less")return "Grundschulbildung oder weniger";
+ const LN={"Primary school, local name":"Grundschule","Lower secondary, local name":"Schule der Sekundarstufe I","Upper secondary, local name":"Schule der Sekundarstufe II"};
+ if(LN[k])return LN[k];
+ const edu={[`lower secondary`]:"Sekundarstufe I",[`upper secondary, general`]:"Sekundarstufe II, allgemeinbildend",[`upper secondary, vocational`]:"Sekundarstufe II, beruflich",[`post-secondary non-tertiary`]:"Berufliche Bildung nach der Sekundarstufe (nicht universitär)",[`bachelor's or equivalent`]:"Bachelorabschluss oder gleichwertig",[`master's or equivalent`]:"Masterabschluss oder gleichwertig",[`doctorate`]:"Promotion"};
+ if(edu[k])return edu[k];
+ return k; // anything else: drop the brackets
+}
+const _fill=fill;
+fill=function(s){
+ s=String(s).replace(/\[([^\]]+)\]/g,(a,k)=>tDummy(k)).replace(/  +/g," ").replace(/ ([?.,])/g,"$1");
+ s=_fill(s);
+ if(TCFG.lang==="sv")s=s.replace(/(^|[^\wåäö])([iI]) (<b>)?Fyn\b/g,(m,pre,i,b)=>pre+(i==="I"?`På`:`på`)+" "+(b||"")+`Fyn`);
+ // Greek: final -ν of (σ)την is dropped before most consonants (inserted country and region names)
+ if(TCFG.lang==="el")s=s.replace(/(^|[\s>(«])([Σσ]?[Ττ]η)ν (?=[βγδζθλμνρσφχΒΓΔΖΘΛΜΝΡΣΦΧ])(?!γκ|μπ|ντ|τσ|τζ|Γκ|Μπ|Ντ)/g,"$1$2 ");
+ return s;
+};
+
+// ---------- extra pages: start page and post-survey questions
+const TPS=["PS_real","PS_speed","PS_device","PS_general","PS_name"];
+const TPO={PS_real:["Ja","Teilweise","Nein"],PS_speed:["Viel schneller","Etwas schneller","Etwa gleich schnell","Etwas langsamer","Viel langsamer"],PS_device:["Smartphone","Tablet","Computer"]};
+const TPO_EN={PS_real:[`Yes`,`Partly`,`No`],PS_speed:[`Much faster`,`Somewhat faster`,`About as fast`,`Somewhat slower`,`Much slower`],PS_device:[`Phone`,`Tablet`,`Computer`]};
+const psEn=id=>{const a=A(id);if(a===undefined)return "";const i=TPO[id].indexOf(a);return i>=0?TPO_EN[id][i]:a;};
+const _pages=pages;
+pages=function(){
+ const P=_pages();
+ P.unshift({id:"tstart",qs:[()=>({type:"info",text:"<h2 style='margin-top:0'>"+"Vielen Dank, dass Sie unsere Umfrage testen"+"</h2><p>"+
+  "Dies ist ein <b>Prototyp einer Umfrage</b>, die das Forschungsprojekt EQUILIBRIUM durchführen wird. Erwachsene in mehreren Ländern werden sie beantworten. Wir wählen sie nach <b>Region</b> aus, und die meisten Fragen betreffen, wie sie die <b>Qualität der öffentlichen Leistungen in ihrer Region</b> sehen, etwa Schulen, Polizei und Behörden."+"</p><p>"+
+  "In diesem Test antworten Sie als eine Person, die hier lebt:"+" <b>{REGION}, {COUNTRY}</b>"+(S.assign.picked?".":". "+"Diese Region wurde zufällig ausgewählt.")+" "+
+  "Wenn Ihr eigenes Land unten aufgeführt ist, wählen Sie bitte dieses Land und Ihre Region. Andernfalls antworten Sie so, als ob Sie in der angezeigten Region lebten."+
+  (TCFG.wave===2?" "+"Dies ist die Folgebefragung: Bitte stellen Sie sich vor, dass Sie vor einigen Monaten an unserer ersten Umfrage teilgenommen haben.":"")+"</p><div id='tpick'></div><p>"+
+  "<b>Kommentare:</b> Unter jeder Frage gibt es einen Link <b>Kommentar hinzufügen</b>. Nutzen Sie ihn für jede Rückmeldung zu dieser Frage: etwas Unklares, eine fehlende Antwortmöglichkeit, eine Formulierung, die geändert werden sollte, oder anderes. Jede Rückmeldung ist willkommen."+"</p><p>"+
+  "Ihre Kommentare und die Zeit, die Sie auf jeder Seite verbringen, werden <b>automatisch an uns gesendet</b>. Am Ende können Sie uns, wenn Sie möchten, Ihren Namen nennen, damit wir wissen, wer welchen Kommentar geschrieben hat."+" "+
+  (TCFG.contact?"Gerne können Sie Ihre Gedanken auch per E-Mail an eine oder einen von uns schicken:"+" "+tMail():"")+"</p><p class='small'>"+
+  "Bitte beachten Sie: Dies ist <b>noch in Arbeit</b>. Die Fragen und Antwortmöglichkeiten sind Entwürfe und können sich noch ändern. Die endgültige Umfrage wird von einem Umfrageinstitut durchgeführt und anders aussehen als diese Seite, die wir selbst mit Unterstützung von KI erstellt haben. Zahlen, Namen und Beträge in den Fragen sind nur Beispiele."+" "+"Der Test dauert etwa"+" "+TCFG.minutes.replace(/ to /," bis ")+" "+"Minuten."+"</p>"})]});
+ const end=P.findIndex(p=>p.end);
+ P.splice(end,0,
+  {id:"tps1",block:"Zu diesem Test",qs:[{type:"info",text:"<p>Die eigentliche Umfrage ist vorbei. Zum Schluss noch ein paar Fragen dazu, wie Sie den Test gemacht haben.</p>"},
+   {id:"PS_real",type:"single",text:"Haben Sie die Fragen so beantwortet, wie Sie es als echte Teilnehmerin oder echter Teilnehmer tun würden?",opts:TPO.PS_real},
+   {id:"PS_speed",type:"single",text:"Wie schnell sind Sie Ihrer Einschätzung nach im Vergleich zu echten Teilnehmenden durch die Umfrage gegangen?",opts:TPO.PS_speed},
+   {id:"PS_device",type:"single",text:"Womit haben Sie den Test gemacht?",opts:TPO.PS_device},
+]},
+  {id:"tps2",block:"Zu diesem Test",qs:[{id:"PS_general",type:"textarea",text:"Haben Sie weitere Anmerkungen zur Umfrage insgesamt?",sub:"Freiwillig. Zum Beispiel: War etwas verwirrend, wiederholend oder zu lang?"},
+   {id:"PS_name",type:"text",text:"Ihr Name (freiwillig)",sub:"Nur damit wir wissen, wer welchen Kommentar geschrieben hat. Lassen Sie das Feld leer, wenn Sie Ihren Namen nicht angeben möchten."}]});
+ return P;
+};
+
+// ---------- comments under each question
+const _renderQ=renderQ;
+renderQ=function(q){
+ if(q.opts&&q.opts.some(o=>/^\[Party \d+\]$/.test(optT(o))))q=Object.assign({},q,{opts:q.opts.filter(o=>{const m=optT(o).match(/^\[Party (\d+)\]$/);return !m||TD[S.country].parties[+m[1]-1];})});
+ const cx=(TCFG.ctx||{})[q.id];
+ if(cx&&q.opts)q=Object.assign({},q,{opts:q.opts.map(o=>typeof o==="string"&&cx[o]?cx[o]:o)});
+ const h=_renderQ(q);
+ if(!q.id||TPS.includes(q.id)||q.type==="end"||q.type==="info")return h;
+ return h+tCmt(q.id);
+};
+function tCmt(id){
+ const c=(S.cm||{})[id]||"";
+ return "<div class='cmt'><button type='button' class='cmtb' data-cmtb='"+id+"'>"+(c?"Kommentar bearbeiten":"Kommentar hinzufügen")+"</button><textarea class='cmtx' data-cmt='"+id+"' placeholder='"+"Was war unklar oder sollte geändert werden?"+"' "+(c?"":"hidden")+">"+esc(c)+"</textarea></div>";
+}
+const _bind=bind;
+bind=function(qs){_bind(qs);tBindCmt();};
+function tBindCmt(){
+ card.querySelectorAll("[data-cmtb]").forEach(b=>b.onclick=()=>{const t=card.querySelector(`[data-cmt="${b.dataset.cmtb}"]`);t.hidden=false;t.focus();});
+ card.querySelectorAll("[data-cmt]").forEach(t=>{
+  t.oninput=()=>{S.cm=S.cm||{};S.cm[t.dataset.cmt]=t.value;};
+  t.onfocus=()=>{S._cf=Date.now();};
+  t.onblur=()=>{if(S._cf){const p=FLOW[cur].id;S.ct=S.ct||{};S.ct[p]=(S.ct[p]||0)+(Date.now()-S._cf);S._cf=0;}};
+ });
+}
+
+const _render=render;
+render=function(){
+ _render();const p=FLOW[cur];if(!p)return;
+ if(p.id==="tstart"){document.getElementById("next").textContent="Test starten";tPick();return;}
+ S.est=S.est||{};S.est[p.id]=Object.values(METHODS).map(m=>Math.round((p._qs||[]).reduce((n,q)=>n+m.f(q),0)));
+ if(!p.end&&!/^tps\d$/.test(p.id)&&(p._qs||[]).length&&(p._qs||[]).every(q=>!q.id)){card.insertAdjacentHTML("beforeend",tCmt("page_"+p.id));tBindCmt();}
+};
+
+// ---------- tester may choose country and region on the start page
+function tPick(){
+ const box=document.getElementById("tpick");if(!box)return;
+ const cs=TCFG.countries||Object.keys(C),cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+ const o=(v,t,sel)=>"<option value='"+esc(v)+"'"+(sel?" selected":"")+">"+esc(t)+"</option>";
+ box.innerHTML="<label>"+"Land"+"<select id='t_c'>"+cs.map(c=>o(c,cap(C[c].name),c===S.country)).join("")+"</select></label>"+
+  "<label>"+"Region"+"<select id='t_r'>"+C[S.country].regions.map(r=>o(r,r,r===S.region)).join("")+"</select></label>";
+ const go=(c,r)=>start({country:c,region:r,assign:S.assign,picked:true});
+ document.getElementById("t_c").onchange=e=>go(e.target.value,C[e.target.value].regions[0]);
+ document.getElementById("t_r").onchange=e=>go(S.country,e.target.value);
+}
+
+// ---------- page turns
+const _next=next,_back=back;
+next=function(){const c0=cur;_next();if(cur!==c0&&!S.done&&!FLOW[cur].end)tSend("partial").catch(()=>{});};
+back=function(){if(!S.hist.length)return;const p=FLOW[cur];S.t[p.id]=(S.t[p.id]||0)+(Date.now()-S._t0);S.nback=(S.nback||0)+1;_back();};
+document.getElementById("next").onclick=()=>next();document.getElementById("back").onclick=()=>back();
+// time while the page is hidden (other tab or app) is recorded separately and left out of net time
+document.addEventListener("visibilitychange",()=>{
+ const p=FLOW[cur]&&FLOW[cur].id;if(!p)return;
+ if(document.visibilityState==="hidden"){S._h0=Date.now();if(!S.done&&cur>0)tSend("partial").catch(()=>{});}
+ else if(S._h0){S.ht=S.ht||{};S.ht[p]=(S.ht[p]||0)+(Date.now()-S._h0);S._h0=0;}
+});
+
+// ---------- random country and region, new session
+const _start=start;
+start=function(keep){
+ if(!keep){const cs=TCFG.countries||Object.keys(C);const c=cs[Math.floor(Math.random()*cs.length)];keep={country:c,region:C[c].regions[Math.floor(Math.random()*C[c].regions.length)]};}
+ _start(keep);
+ if(keep.picked)S.assign.picked=1; // tester chose country or region on the start page (stored in the assign column)
+ S.session=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2));S.cm={};S.ct={};S.ht={};S.est={};S.nback=0;S.startedUtc=new Date().toISOString();
+};
+
+// ---------- record and sending
+function tRecord(status){
+ const sec=Object.fromEntries(Object.entries(S.t).map(([k,v])=>[k,Math.round(v/1000)]));
+ const csec=Object.fromEntries(Object.entries(S.ct||{}).map(([k,v])=>[k,Math.round(v/1000)]));
+ const hsec=Object.fromEntries(Object.entries(S.ht||{}).map(([k,v])=>[k,Math.round(v/1000)]));
+ const net=Object.fromEntries(Object.keys(sec).map(k=>[k,Math.max(0,sec[k]-(csec[k]||0)-(hsec[k]||0))]));
+ const survey=Object.entries(net).filter(([k])=>!/^(tstart|tps\d)$/.test(k)).reduce((n,[,v])=>n+v,0);
+ const cm=Object.fromEntries(Object.entries(S.cm||{}).filter(([,v])=>v.trim()));
+ return {session:S.session,status,page_host:location.protocol==="file:"?"local_file":location.host,version:TCFG.version,wave:TCFG.wave,lang:TCFG.lang,source_sha:TCFG.source_sha,built:TCFG.built,
+  started_utc:S.startedUtc,sent_utc:new Date().toISOString(),country:S.country,region:S.region,assign:JSON.stringify(S.assign),
+  pages_seen:S.hist.map(i=>FLOW[i].id).concat([FLOW[cur].id]).join(" "),
+  survey_minutes_net:+(survey/60).toFixed(2),seconds_per_page_net:JSON.stringify(net),comment_seconds:JSON.stringify(csec),
+  comments:JSON.stringify(cm),n_comments:Object.keys(cm).length,
+  ps_real:psEn("PS_real"),ps_speed:psEn("PS_speed"),ps_device:psEn("PS_device"),ps_general:A("PS_general")||"",ps_name:A("PS_name")||"",
+  screen_width:window.innerWidth,
+  hidden_seconds:JSON.stringify(hsec),est_seconds_per_page:JSON.stringify({methods:Object.keys(METHODS),pages:S.est||{}}),
+  device_auto:JSON.stringify({coarse_pointer:!!(window.matchMedia&&matchMedia("(pointer:coarse)").matches),w:window.innerWidth,h:window.innerHeight,browser_lang:navigator.language||"",n_back:S.nback||0})};
+}
+function tSend(status){
+ const body=JSON.stringify(tRecord(status));
+ if(!TCFG.endpoint)return Promise.reject(new Error("no endpoint"));
+ if(status==="partial"){try{navigator.sendBeacon(TCFG.endpoint,new Blob([body],{type:"text/plain;charset=utf-8"}));}catch(e){}return Promise.resolve();}
+ return fetch(TCFG.endpoint,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body});
+}
+endH=function(){
+ S.done=true;
+ const code=btoa(unescape(encodeURIComponent(JSON.stringify(tRecord("complete")))));
+ setTimeout(()=>{const st=document.getElementById("tstat");
+  tSend("complete").then(()=>{st.innerHTML="Ihre Zeiten und Kommentare wurden automatisch an uns gesendet."+" "+"Wenn Sie sichergehen möchten, dass sie ankommen, können Sie auch den Sicherungscode kopieren und an eine/n von uns mailen."+" <button type='button' class='cmtb' onclick=\"document.getElementById('tcode').hidden=false;this.remove()\">"+"Sicherungscode anzeigen"+"</button>";})
+  .catch(()=>{st.innerHTML="Wir konnten Ihre Ergebnisse nicht automatisch senden. Bitte kopieren Sie den Code unten und schicken Sie ihn per E-Mail an eine oder einen von uns:"+(TCFG.contact?" "+tMail():"");document.getElementById("tcode").hidden=false;});},50);
+ return "<div class='q'><p class='qt'>"+"Vielen Dank für das Testen der Umfrage!"+"</p><p id='tstat'>"+"Ihre Zeiten und Kommentare werden gesendet …"+"</p><div id='tcode' hidden><textarea readonly style='min-height:120px;font-size:12px'>"+code+"</textarea><button type='button' onclick='navigator.clipboard.writeText(this.previousElementSibling.value)'>"+"Kopieren"+"</button></div><p class='small'>"+"Sie können diese Seite jetzt schließen."+" "+"Version"+" "+TCFG.version+".</p></div>";
+};
+
+start();
+</script>
+</body>
+</html>
